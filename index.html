@@ -1,0 +1,1118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+<title>Understanding Recovery NY</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&family=Libre+Franklin:ital,wght@0,400;0,500;0,600;1,400&family=DM+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: warm paper-white clinic, midcentury geometric headings, honest sans body. Teal from the poster as the calm base, orange as the warm, frequent accent. Few boxes: rules, rows, and open space. */
+:root{
+  --bg:#fbf7f2; --surface:#ffffff; --ink:#2a2622; --muted:#6b625a; --line:#e7ddd2;
+  --teal:#7a9fa1; --teal-deep:#4a7072; --teal-mist:#e8efee; --clay:#c0632f; --clay-ink:#a4501f; --clay-soft:#f7e3d4; --sun:#e8a15f; --sw1:#7a9fa1; --sw2:#4a7072; --leather:#7a4a2e;
+  --f-display:"Jost","Futura","Century Gothic",system-ui,sans-serif; --f-body:"Libre Franklin","Franklin Gothic",system-ui,sans-serif; --f-mono:"DM Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#1b1714; --surface:#241f1b; --ink:#f1e9e1; --muted:#b5a89b; --line:#3a322b;
+  --teal:#557a7c; --teal-deep:#9cc3c4; --teal-mist:#22302f; --clay:#e88a54; --clay-ink:#f0a173; --clay-soft:#3d281b; --sun:#e8a15f; --sw1:#2c4344; --sw2:#38585a; --leather:#4e2e1c; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#1b1714; --surface:#241f1b; --ink:#f1e9e1; --muted:#b5a89b; --line:#3a322b;
+  --teal:#557a7c; --teal-deep:#9cc3c4; --teal-mist:#22302f; --clay:#e88a54; --clay-ink:#f0a173; --clay-soft:#3d281b; --sun:#e8a15f; --sw1:#2c4344; --sw2:#38585a; --leather:#4e2e1c; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:16.5px/1.7 var(--f-body)}
+.wrap{max-width:1000px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.narrow{max-width:760px}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;line-height:1.1;margin:0;font-weight:600}
+h1{font-size:clamp(2.1rem,4.8vw,3.2rem);letter-spacing:-.01em}
+h2{font-size:clamp(1.5rem,3vw,1.9rem)}
+h3{font-size:1.15rem;font-weight:500}
+p{margin:0;max-width:65ch}
+ul{margin:0;padding-left:20px;display:grid;gap:6px;max-width:65ch}
+li::marker{color:var(--clay)}
+.eyebrow{font:500 .76rem var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--clay-ink)}
+.lead{color:var(--muted);font-size:1.1rem}
+.muted{color:var(--muted)}
+a{color:var(--clay-ink)}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--clay);outline-offset:3px}
+
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+nav.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:6;background:var(--bg);border-bottom:2px solid var(--clay);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+nav.top .bar{display:flex;align-items:center;gap:10px 24px;padding-block:12px;flex-wrap:wrap}
+.brand{font:600 1.2rem var(--f-display);text-decoration:none;color:var(--ink);display:flex;align-items:center;gap:8px}
+.brand i{width:14px;height:14px;border-radius:50%;background:var(--clay);box-shadow:8px 0 0 var(--teal)}
+.brand span{color:var(--clay-ink);margin-left:-4px}
+.tabs{display:flex;gap:2px;flex-wrap:wrap}
+.tabs a{color:var(--muted);text-decoration:none;font:500 .98rem var(--f-display);padding:6px 12px;border-radius:999px}
+.tabs a:hover{color:var(--ink);background:var(--clay-soft)}
+.tabs a[aria-current="page"]{background:var(--clay);color:#fff}
+.tabs a.urgent{color:var(--clay-ink);font-weight:600}
+.tabs a.urgent[aria-current="page"]{color:#fff}
+.theme{margin-left:auto;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:6px 14px;font:500 .9rem var(--f-display);cursor:pointer;display:flex;align-items:center;gap:6px}
+.theme:hover{border-color:var(--clay)}
+.theme svg{width:15px;height:15px}
+
+.view[hidden]{display:none!important}
+.page{padding-block:48px 64px;display:grid;gap:32px}
+.crumb{font:500 .82rem var(--f-mono);color:var(--muted);text-decoration:none}
+.crumb:hover{color:var(--clay-ink)}
+.head{display:grid;gap:12px}
+.block{display:grid;gap:14px}
+[id]{scroll-margin-top:90px}
+
+/* Home */
+.hero{background:repeating-conic-gradient(from 10deg at 20% 65%,var(--teal) 0 9deg,var(--teal-deep) 9deg 18deg)}
+:root[data-theme="dark"] .hero{background:repeating-conic-gradient(from 10deg at 20% 65%,#2c4344 0 9deg,#38585a 9deg 18deg)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hero{background:repeating-conic-gradient(from 10deg at 20% 65%,#2c4344 0 9deg,#38585a 9deg 18deg)}}
+.hero .wrap{padding-block:72px}
+.hero-card{background:var(--bg);border-radius:6px;padding:40px;max-width:600px;display:grid;gap:16px;border-top:8px solid var(--clay)}
+.hero h1{font-size:clamp(2.2rem,5vw,3.4rem)}
+.hero h1 em{font-style:normal;color:var(--clay-ink)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:4px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 22px;border-radius:999px;font:500 1rem var(--f-display);text-decoration:none;border:2px solid var(--clay);cursor:pointer}
+.btn.primary{background:var(--clay);color:#fff}
+.btn.ghost{color:var(--clay-ink);background:transparent}
+.doors{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.door{display:grid;gap:8px;align-content:start;text-decoration:none;color:inherit;border-top:3px solid var(--teal);padding-top:16px}
+.door:nth-child(2){border-top-color:var(--clay)}
+.door:nth-child(3){border-top-color:var(--sun)}
+.door:hover h3{color:var(--clay-ink)}
+.door p{color:var(--muted);font-size:.96rem}
+
+/* Learn hub: list rows, not boxes */
+.rows{list-style:none;margin:0;padding:0;max-width:none;border-top:1px solid var(--line)}
+.rows li{border-bottom:1px solid var(--line)}
+.rows a{display:grid;grid-template-columns:48px 1fr auto;gap:4px 16px;align-items:center;padding:18px 4px;text-decoration:none;color:inherit}
+.rows .n{font:500 .9rem var(--f-mono);color:var(--clay-ink)}
+.rows p{color:var(--muted);font-size:.94rem;grid-column:2}
+.rows h3{grid-column:2}
+.rows .arr{grid-column:3;grid-row:1 / span 2;font-size:1.4rem;color:var(--clay);transition:transform .2s}
+.rows a:hover .arr{transform:translateX(4px)}
+.rows a:hover h3{color:var(--clay-ink)}
+
+/* Next section button */
+.nextbtn{display:flex;justify-content:space-between;align-items:center;gap:16px;background:var(--clay);color:#fff;text-decoration:none;padding:20px 24px;border-radius:6px}
+.nextbtn small{display:block;font:500 .74rem var(--f-mono);letter-spacing:.12em;text-transform:uppercase;opacity:.85}
+.nextbtn b{font:500 1.25rem var(--f-display)}
+.nextbtn span{font-size:1.6rem;transition:transform .2s}
+.nextbtn:hover span{transform:translateX(5px)}
+
+/* Flip cards */
+.flips{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.flip{all:unset;cursor:pointer;perspective:900px;display:grid}
+.flip:focus-visible{outline:2px solid var(--clay);outline-offset:4px;border-radius:8px}
+.flip .in{display:grid;grid-template-rows:1fr;transition:transform .55s ease;transform-style:preserve-3d}
+.flip[aria-pressed="true"] .in{transform:rotateY(180deg)}
+.face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:8px;padding:20px;display:grid;grid-template-rows:auto 1fr auto;gap:10px;min-height:180px}
+.face.front{background:var(--clay-soft);color:var(--ink)}
+.face.back{background:var(--teal-deep);color:var(--bg);transform:rotateY(180deg)}
+.face .tag{font:500 .72rem var(--f-mono);letter-spacing:.12em;text-transform:uppercase}
+.face.front .tag{color:var(--clay-ink)}
+.face p{font:500 1.12rem/1.35 var(--f-display);max-width:none}
+.face.back p{font:400 .98rem/1.5 var(--f-body)}
+.face .hint{font:400 .8rem var(--f-mono);opacity:.75}
+@media (prefers-reduced-motion:reduce){.flip .in{transition:none}}
+
+/* Why: factor → effect arrows */
+.flow{list-style:none;margin:0;padding:0;display:grid;gap:0;max-width:none}
+.flow li{display:grid;grid-template-columns:160px 64px 1fr;align-items:center;gap:16px;padding:14px 0;border-bottom:1px dashed var(--line)}
+.flow b{font:500 1.08rem var(--f-display)}
+.flow .ar{height:2px;background:var(--clay);position:relative;margin-right:8px}
+.flow .ar::after{content:"";position:absolute;right:-8px;top:-5px;border-left:10px solid var(--clay);border-top:6px solid transparent;border-bottom:6px solid transparent}
+.flow p{color:var(--muted);font-size:.96rem}
+.balance{display:grid;grid-template-columns:1fr 1.1fr 1fr;gap:20px;align-items:center;background:var(--teal-mist);border-radius:8px;padding:24px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;align-content:start}
+.chips .tag{width:100%;font:500 .74rem var(--f-mono);letter-spacing:.12em;text-transform:uppercase}
+.risk .tag{color:var(--clay-ink)}.prot .tag{color:var(--teal-deep)}
+.tog{all:unset;cursor:pointer;font:500 .88rem var(--f-display);padding:5px 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--muted)}
+.tog:focus-visible{outline:2px solid var(--clay)}
+.risk .tog[aria-pressed="true"]{background:var(--clay);border-color:var(--clay);color:#fff}
+.prot .tog[aria-pressed="true"]{background:var(--teal-deep);border-color:var(--teal-deep);color:var(--bg)}
+.scale{width:100%;max-width:260px;height:auto;justify-self:center;overflow:visible}
+#beam{transform-origin:120px 70px;transform-box:view-box;transition:transform .5s ease}
+@media (prefers-reduced-motion:reduce){#beam{transition:none}}
+.scale .lbl{font:500 11px var(--f-mono);fill:var(--muted)}
+#balcap{text-align:center;font:500 1rem var(--f-display);grid-column:1 / -1}
+.picker{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.pick{display:grid;gap:6px;padding:20px;border-radius:8px;background:var(--clay-soft);text-decoration:none;color:var(--ink);align-content:start;transition:transform .2s}
+.pick:hover{transform:translateY(-3px)}
+.pick b{font:500 1.12rem/1.25 var(--f-display)}
+.pick span{font-size:.9rem;color:var(--muted)}
+.pick.em{background:var(--clay);color:#fff}
+.pick.em span{color:#fff;opacity:.9}
+.steps li.done::before{content:"✓";background:var(--teal-deep)}
+.prog{display:flex;align-items:center;gap:12px;font:500 .85rem var(--f-mono);color:var(--muted)}
+.prog div{flex:1;height:8px;background:var(--line);border-radius:99px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--clay);transition:width .3s}
+
+/* Recovery path */
+.pathbox{display:grid;gap:12px}
+.toggle{display:inline-flex;background:var(--teal-mist);border-radius:999px;padding:4px;gap:4px;justify-self:start}
+.toggle button{all:unset;cursor:pointer;padding:7px 16px;border-radius:999px;font:500 .92rem var(--f-display);color:var(--muted)}
+.toggle button[aria-pressed="true"]{background:var(--clay);color:#fff}
+.toggle button:focus-visible{outline:2px solid var(--clay)}
+.pathsvg{width:100%;height:auto;display:block;overflow:visible}
+.pathsvg .axis{stroke:var(--line);stroke-width:1.5}
+.pathsvg .lbl{fill:var(--muted);font:500 12px var(--f-mono)}
+.pathsvg #rpath{fill:none;stroke:var(--clay);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.pathsvg .pt{fill:var(--bg);stroke:var(--teal-deep);stroke-width:3;cursor:pointer;transition:opacity .4s}
+.pathsvg .pt:hover,.pathsvg .pt.on{fill:var(--teal-deep)}
+.pathsvg .goal{fill:var(--sun)}
+.pathsvg.straight .pt{opacity:0;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.pathsvg #rpath{transition:none}}
+.caption{min-height:3.4em;border-left:3px solid var(--teal-deep);padding-left:14px}
+.caption b{font:500 1.05rem var(--f-display)}
+.caption p{color:var(--muted);font-size:.95rem}
+
+/* Generic two-column (no boxes) */
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.cols > div{display:grid;gap:8px;align-content:start}
+.cols .tag{font:500 .74rem var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--teal-deep)}
+.cols .tag.c{color:var(--clay-ink)}
+.paths{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:4px 28px;max-width:none}
+.paths li{padding:12px 0;border-bottom:1px solid var(--line)}
+.paths b{font:500 1.05rem var(--f-display);display:block}
+.paths span{color:var(--muted);font-size:.93rem}
+.stagebar{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.stagebar div{padding:12px 14px;background:var(--clay-soft);display:grid;gap:2px}
+.stagebar div:nth-child(2){background:color-mix(in srgb,var(--clay) 28%,var(--bg))}
+.stagebar div:nth-child(3){background:color-mix(in srgb,var(--clay) 45%,var(--bg))}
+.stagebar div:nth-child(4){background:var(--clay);color:#fff}
+.stagebar div:nth-child(4) span{color:#fff;opacity:.9}
+.stagebar b{font:500 1rem var(--f-display)}
+.stagebar span{font-size:.86rem;color:var(--muted)}
+.quote{border-left:4px solid var(--clay);padding:4px 0 4px 18px;font:500 1.3rem/1.35 var(--f-display);max-width:60ch}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:0;counter-reset:s;max-width:none}
+.steps li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;gap:2px 14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.steps li::before{content:counter(s);grid-row:span 2;width:34px;height:34px;border-radius:50%;background:var(--clay);color:#fff;display:grid;place-items:center;font:500 .95rem var(--f-display)}
+.steps li b{font:500 1.08rem var(--f-display)}
+.steps li p{color:var(--muted);font-size:.95rem}
+.note{font-size:.9rem;color:var(--muted);background:var(--teal-mist);padding:12px 16px;border-radius:6px;max-width:none}
+.on-page{display:flex;flex-wrap:wrap;gap:6px}
+.on-page button{all:unset;cursor:pointer;font:500 .9rem var(--f-display);padding:5px 14px;border:1.5px solid var(--clay);border-radius:999px;color:var(--clay-ink)}
+.on-page button:hover{background:var(--clay-soft)}
+
+/* Substances */
+.filters{display:flex;flex-wrap:wrap;gap:6px}
+.filters button{all:unset;cursor:pointer;font:500 .9rem var(--f-display);padding:5px 14px;border-radius:999px;border:1.5px solid var(--line);color:var(--muted)}
+.filters button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.filters button:focus-visible{outline:2px solid var(--clay)}
+.drugs{list-style:none;margin:0;padding:0;max-width:none;border-top:1px solid var(--line)}
+.drugs li{display:grid;grid-template-columns:200px 1fr;gap:4px 24px;padding:16px 0;border-bottom:1px solid var(--line)}
+.drugs li[hidden]{display:none}
+.drugs .nm{display:grid;gap:6px;align-content:start}
+.drugs .nm b{font:500 1.15rem var(--f-display)}
+.cat{justify-self:start;font:500 .72rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;padding:3px 10px;border-radius:999px}
+.cat.dep{background:var(--teal-mist);color:var(--teal-deep)}
+.cat.stim{background:var(--clay-soft);color:var(--clay-ink)}
+.cat.opi{background:var(--clay);color:#fff}
+.cat.hal{background:color-mix(in srgb,var(--sun) 30%,var(--bg));color:var(--ink)}
+.cat.can{background:color-mix(in srgb,var(--teal) 30%,var(--bg));color:var(--ink)}
+.drugs p{color:var(--muted);font-size:.95rem}
+.drugs .aka{font:400 .82rem var(--f-mono);color:var(--muted)}
+.key{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.key div{display:grid;gap:4px}
+.key p{font-size:.86rem;color:var(--muted)}
+
+/* Timeline */
+.timeline{list-style:none;margin:0;padding:0;max-width:none}
+.timeline li{display:grid;grid-template-columns:130px 1fr;gap:24px;padding-bottom:32px;position:relative}
+.timeline li::before{content:"";position:absolute;left:143px;top:10px;bottom:-6px;width:2px;background:var(--clay-soft)}
+.timeline li:last-child::before{display:none}
+.timeline .yr{font:600 1.05rem var(--f-display);color:var(--clay-ink);text-align:right;font-variant-numeric:tabular-nums}
+.timeline .body{position:relative;padding-left:22px;display:grid;gap:6px}
+.timeline .body::before{content:"";position:absolute;left:-17px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--clay);border:3px solid var(--bg)}
+.timeline .place{font:500 .74rem var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--teal-deep)}
+.timeline p{color:var(--muted)}
+.src{font-size:.82rem}
+
+/* Map */
+.map-shell{display:grid;grid-template-columns:250px 1fr;border:1px solid var(--line);background:var(--surface);min-height:480px;border-radius:6px;overflow:hidden}
+.map-shell > *{min-width:0}
+.map-side{border-right:1px solid var(--line);padding:20px;display:grid;gap:16px;align-content:start}
+.map-side label{font:500 .74rem var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:6px}
+.map-side select,.map-side input{width:100%;padding:10px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink);font:inherit}
+.legend{display:grid;gap:8px;font-size:.9rem}
+.legend span{display:flex;align-items:center;gap:8px}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--teal-deep);display:inline-block}
+.dot.c{background:var(--clay)}.dot.s{background:var(--sun)}
+.map-canvas{position:relative;display:grid;place-items:center;background:
+  linear-gradient(var(--line) 1px,transparent 1px) 0 0/40px 40px,
+  linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/40px 40px,var(--teal-mist)}
+.map-empty{text-align:center;display:grid;gap:8px;padding:24px;background:var(--bg);border-radius:6px;max-width:340px;margin:16px}
+.map-empty b{font:500 1.2rem var(--f-display)}
+.map-empty p{color:var(--muted);font-size:.9rem}
+.coords{position:absolute;bottom:10px;right:12px;font:400 .74rem var(--f-mono);color:var(--muted)}
+.lines{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;border-top:3px solid var(--clay);padding-top:18px}
+.line{display:grid;gap:2px}
+.line b{font:500 1.05rem var(--f-display)}
+.line code{font:500 1.15rem var(--f-mono);color:var(--clay-ink);user-select:all}
+.line span{color:var(--muted);font-size:.88rem}
+
+footer{border-top:1px solid var(--line);padding-block:28px;color:var(--muted);font-size:.88rem}
+footer .wrap{display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:wrap}
+
+@media (max-width:820px){
+  .doors,.lines,.flips{grid-template-columns:1fr}
+  .key{grid-template-columns:1fr 1fr}
+  .map-shell{grid-template-columns:1fr}
+  .map-side{border-right:0;border-bottom:1px solid var(--line)}
+  .map-canvas{min-height:360px}
+  .balance{grid-template-columns:1fr}
+  .picker{grid-template-columns:1fr 1fr}
+}
+@media (max-width:600px){
+  .flow li{grid-template-columns:1fr;gap:4px}
+  .flow .ar{display:none}
+  .flow b::after{content:" →";color:var(--clay)}
+  .picker{grid-template-columns:1fr}
+}
+.toggle{flex-wrap:wrap;border-radius:20px}
+
+/* Swirl motif */
+.ribbon{position:relative;height:96px;overflow:hidden;background:var(--sw2)}
+.swc{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero{position:relative;overflow:hidden}
+.hero .wrap{position:relative;z-index:1}
+.swirl-band{position:relative;overflow:hidden}
+.swirl-band > .wrap{position:relative;z-index:1}
+
+/* Leather + textures */
+:root{--leather-tex:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' seed='7'/%3E%3CfeDiffuseLighting lighting-color='%23fff' surfaceScale='1.8'%3E%3CfeDistantLight azimuth='45' elevation='58'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E")}
+/* Leather is a texture overlay only: each element keeps its own color */
+.patch,.nextbtn,.htl-track .body,.hero-card,footer.leather{background-image:var(--leather-tex);background-size:240px;background-blend-mode:soft-light;position:relative}
+.nextbtn{background-image:var(--leather-tex),repeating-conic-gradient(from 0deg at 105% 50%,var(--clay) 0 9deg,color-mix(in srgb,var(--clay) 82%,#000) 9deg 18deg);background-size:240px,auto}
+.stitch::after{content:"";position:absolute;inset:9px;border:2px dashed rgba(255,255,255,.55);border-radius:inherit;pointer-events:none}
+.leather-band{background-color:var(--teal-mist);padding-block:8px}
+footer.leather{background-color:var(--teal-mist);border-top:0}
+.patch{display:flex;gap:24px;align-items:center;padding:30px;border-radius:12px;flex-wrap:wrap;background-color:var(--clay)}
+.patch .quote{color:#fff;border-left-color:#fff;flex:1;min-width:220px}
+.medal{width:110px;height:110px;border-radius:50%;overflow:hidden;position:relative;flex:none;box-shadow:0 0 0 4px #fff}
+.grain{position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.045;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+:root[data-theme="dark"] .grain{mix-blend-mode:screen;opacity:.05}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .grain{mix-blend-mode:screen;opacity:.05}}
+.deco{position:relative}
+.deco::after{content:"";position:absolute;right:0;top:0;width:160px;height:100%;background-image:radial-gradient(color-mix(in srgb,var(--clay) 60%,transparent) 1.6px,transparent 2.1px);background-size:13px 13px;-webkit-mask-image:linear-gradient(90deg,transparent,#000);mask-image:linear-gradient(90deg,transparent,#000);pointer-events:none}
+@media (max-width:600px){.deco::after{display:none}}
+
+
+/* Map */
+.map-canvas{min-height:480px;overflow:hidden}
+.map-canvas svg{position:absolute;inset:0;width:100%;height:100%}
+.nyland{fill:var(--bg);stroke:var(--teal-deep);stroke-width:1.2;vector-effect:non-scaling-stroke}
+.mdot{fill:var(--clay);fill-opacity:.85;stroke:var(--bg);stroke-width:1.2;vector-effect:non-scaling-stroke;cursor:pointer;transition:fill .2s,opacity .3s}
+.mdot.off{fill:var(--muted);fill-opacity:.25;pointer-events:none}
+.mdot:hover,.mdot.sel{fill:var(--teal-deep);fill-opacity:1}
+.mlbl{font:600 11px var(--f-display);fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:3px;pointer-events:none}
+.mzoom{position:absolute;top:10px;right:10px;display:grid;gap:4px}
+.mzoom button{all:unset;cursor:pointer;width:34px;height:34px;border-radius:6px;background:var(--surface);color:var(--ink);display:grid;place-items:center;font:600 1.1rem var(--f-display);box-shadow:0 2px 6px rgba(0,0,0,.12)}
+.mzoom button:focus-visible{outline:2px solid var(--clay)}
+.map-side{align-content:start;grid-template-rows:auto auto auto 1fr}
+.mcount{font:500 .82rem var(--f-mono);color:var(--muted)}
+.mlist{list-style:none;margin:0;padding:0;max-height:330px;overflow:auto;display:block;max-width:none;border-top:1px solid var(--line)}
+.mlist li{border-bottom:1px solid var(--line)}
+.mlist button{all:unset;cursor:pointer;display:flex;justify-content:space-between;gap:8px;width:100%;box-sizing:border-box;padding:9px 4px;font:500 .95rem var(--f-display)}
+.mlist button:focus-visible{outline:2px solid var(--clay)}
+.mlist button span{font:500 .78rem var(--f-mono);color:var(--clay-ink)}
+.mlist li.sel>button{color:var(--clay-ink)}
+.mlist ul{list-style:none;margin:0 0 8px;padding:0 4px 0 10px;border-left:2px solid var(--clay);display:grid;gap:4px;font-size:.88rem;color:var(--muted)}
+.mlist li:not(.sel) ul{display:none}
+.mpop{position:absolute;left:12px;bottom:12px;z-index:3;width:min(320px,calc(100% - 24px));max-height:70%;overflow:auto;background:var(--surface);border-radius:10px;border-top:4px solid var(--clay);box-shadow:0 12px 30px rgba(0,0,0,.18);padding:14px 16px;display:grid;gap:8px;animation:viewin .3s ease}
+.mpop b{font:600 1.1rem var(--f-display);padding-right:28px}
+.mpop ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;max-width:none}
+.mpop li{display:grid;gap:2px;border-top:1px solid var(--line);padding-top:8px}
+.mpop li span{font:500 .95rem var(--f-display)}
+.mpop li small{color:var(--muted);font-size:.82rem}
+.mpop a{font-size:.85rem}
+.mx{all:unset;cursor:pointer;position:absolute;right:10px;top:8px;font-size:1.3rem;color:var(--muted);width:28px;height:28px;display:grid;place-items:center}
+.mx:focus-visible{outline:2px solid var(--clay)}
+/* 3D viewer */
+.z3d{position:absolute;right:10px;top:10px;z-index:3;display:grid;gap:4px}
+.z3d button{all:unset;cursor:pointer;width:34px;height:34px;border-radius:6px;background:var(--bg);color:var(--ink);display:grid;place-items:center;font:600 1.15rem var(--f-display);box-shadow:0 2px 6px rgba(0,0,0,.15);transition:transform .15s}
+.z3d button:hover{transform:scale(1.08)}
+.z3d button:focus-visible{outline:2px solid var(--clay)}
+.stage3d canvas.three{position:absolute;inset:0;width:100%;height:100%;z-index:1;cursor:grab;touch-action:none}
+.stage3d.loaded .ph{display:none}
+.hint3d{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);z-index:2;background:var(--bg);color:var(--ink);font:500 .76rem var(--f-mono);padding:4px 12px;border-radius:999px;opacity:.9;pointer-events:none}
+/* Video */
+.video{display:grid;grid-template-columns:220px 1fr;gap:20px;align-items:center;text-decoration:none;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:8px;overflow:hidden;padding-right:20px;transition:transform .25s,box-shadow .25s}
+.video:hover{transform:translateY(-3px);box-shadow:0 12px 26px color-mix(in srgb,var(--ink) 12%,transparent)}
+.vthumb{position:relative;aspect-ratio:16/9;max-width:100%;display:grid;place-items:center;overflow:hidden}
+.play{position:relative;z-index:1;width:56px;height:56px;border-radius:50%;background:#fff;color:var(--clay);display:grid;place-items:center;font-size:1.3rem;padding-left:4px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.video b{font:500 1.15rem var(--f-display);display:block}
+.video span.muted{font-size:.9rem}
+@media (max-width:600px){.video{grid-template-columns:1fr;padding:0 0 16px}.video > div:last-child{padding:0 16px}}
+/* Sources */
+.cite{font-size:.85rem;color:var(--muted);border-top:1px dashed var(--line);padding-top:12px;max-width:none}
+.cite a{color:var(--muted)}
+.srcgrp{display:grid;gap:8px}
+.srcgrp h2{font-size:1.25rem}
+.srcgrp ol{margin:0;padding-left:22px;display:grid;gap:6px;max-width:70ch;font-size:.95rem}
+.srcgrp li::marker{color:var(--clay);font-family:var(--f-mono)}
+footer a{color:inherit}
+
+
+.flip .face{min-height:0;grid-template-rows:auto auto auto;align-content:start;gap:8px}
+.flip .face.front{align-content:center}
+.flip .face.back p{font-size:.9rem;line-height:1.45}
+/* Recovery curve formula chip */
+.pathsvg .seglbl{font:500 10.5px var(--f-mono);fill:var(--clay-ink);opacity:.85}
+.formula{display:inline-block;font:500 .8rem var(--f-mono);background:var(--clay-soft);color:var(--clay-ink);padding:2px 10px;border-radius:999px;margin-left:8px;vertical-align:middle}
+/* Support circle */
+.circle-wrap{display:grid;grid-template-columns:minmax(0,340px) 1fr;gap:28px;align-items:center}
+.support{width:100%;max-width:340px;height:auto}
+.ring{cursor:pointer;stroke:var(--bg);stroke-width:3;transition:stroke .2s,filter .2s}
+.ring:hover{filter:brightness(.95)}
+.ring.on{stroke:var(--clay);stroke-width:4}
+.ring:focus-visible{outline:none;stroke:var(--clay)}
+.r4{fill:var(--teal-mist)}.r3{fill:var(--clay-soft)}.r2{fill:color-mix(in srgb,var(--teal) 40%,var(--bg))}.r1{fill:var(--clay)}
+.support text{font:500 12px var(--f-display);fill:var(--ink);text-anchor:middle;pointer-events:none}
+.support text.c{fill:#fff;font-size:12.5px}
+@media (max-width:640px){.circle-wrap{grid-template-columns:1fr}.support{justify-self:center}}
+/* Head medallions */
+.head-medal{position:absolute;right:70px;top:0;width:92px;height:92px}
+@media (max-width:760px){.head-medal{display:none}}
+/* Matching game */
+.game{background:var(--teal-mist);border-radius:12px;padding:24px;display:grid;gap:16px}
+.gamehead{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:end}
+.gamehead > div:first-child{display:grid;gap:6px}
+.gctl{display:flex;gap:12px;align-items:center}
+#gscore{font:600 1.1rem var(--f-mono);color:var(--clay-ink);font-variant-numeric:tabular-nums}
+.gpool{display:flex;flex-wrap:wrap;gap:8px;min-height:58px;padding:12px;border:2px dashed var(--line);border-radius:10px;background:var(--bg)}
+.gchip{all:unset;box-sizing:border-box;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;font:500 .95rem var(--f-display);padding:7px 14px;border-radius:999px;background:var(--surface);border:2px solid var(--ink);color:var(--ink);transition:transform .2s,background-color .2s,border-color .2s;position:relative;z-index:1}
+.gchip:focus-visible{outline:2px solid var(--clay);outline-offset:2px}
+.gchip[draggable="true"]{-webkit-user-drag:element}
+.gchip.lift{opacity:.35}
+.gchip:active{cursor:grabbing}
+.gchip.sel{border-color:var(--clay);background:var(--clay-soft)}
+.gchip.dragging{z-index:30;cursor:grabbing;transition:none;box-shadow:0 10px 22px rgba(0,0,0,.22)}
+.gchip.ok{cursor:default;border-color:transparent;background:var(--bg);font-size:.86rem;padding:3px 10px}
+.gchip.no{animation:shake .4s}
+@keyframes shake{20%{transform:translateX(-7px)}60%{transform:translateX(7px)}}
+.gbins{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.gbin{background:var(--surface);border-radius:10px;padding:12px;min-height:160px;display:grid;grid-template-rows:auto auto 1fr;gap:6px;border:2px solid transparent;border-top:6px solid var(--c);cursor:pointer;transition:border-color .2s,transform .2s}
+.gbin:focus-visible{outline:2px solid var(--clay)}
+.gbin b{font:600 1.05rem var(--f-display)}
+.gbin small{color:var(--muted);font-size:.82rem}
+.gbin.hot{border-color:var(--clay);transform:scale(1.02)}
+.gdrop{display:flex;flex-wrap:wrap;gap:6px;align-content:start}
+.gmsg{font:500 1rem var(--f-display);min-height:1.5em;margin:0}
+.gmsg.good{color:var(--teal-deep)}.gmsg.bad{color:var(--clay-ink)}
+@media (max-width:700px){.gbins{grid-template-columns:1fr 1fr}}
+
+/* Horizontal timeline */
+.page > *{min-width:0}
+.htl-wrap{position:relative;min-width:0;max-width:100%}
+.htl-line{position:absolute;left:0;right:0;top:68px;height:4px;background:var(--clay-soft);border-radius:4px;pointer-events:none}
+.htl-line i{display:block;height:100%;width:0;background:var(--clay);border-radius:4px}
+.htl{position:relative;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:14px;cursor:grab;scrollbar-width:thin;scrollbar-color:var(--clay) transparent}
+.htl.drag{cursor:grabbing;scroll-snap-type:none;user-select:none}
+.htl-track{list-style:none;margin:0;padding:0 40px 0 8px;display:flex;width:max-content;max-width:none}
+.htl-track li{width:320px;flex:none;scroll-snap-align:start;padding-right:28px;display:grid;grid-template-rows:56px 28px auto;grid-template-columns:1fr}
+.htl-track li::before{content:"";grid-row:2;grid-column:1;align-self:center;width:20px;height:20px;border-radius:50%;background:var(--bg);border:4px solid var(--clay);transition:transform .3s,background-color .3s}
+.htl-track li.on::before{transform:scale(1.35);background:var(--clay)}
+.htl-track .yr{grid-row:1;align-self:end;padding-bottom:6px;font:600 1.6rem var(--f-display);color:var(--clay-ink);font-variant-numeric:tabular-nums}
+.htl-track .body{grid-row:3;background:var(--surface);border-top:3px solid var(--teal);border-radius:6px;padding:18px;display:grid;gap:8px;align-content:start;margin-top:8px;transition:transform .3s,box-shadow .3s}
+.htl-track li.on .body{transform:translateY(-4px);box-shadow:0 14px 30px color-mix(in srgb,var(--ink) 12%,transparent)}
+.htl-track .place{font:500 .74rem var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--teal-deep)}
+.htl-track p{color:var(--muted);font-size:.95rem}
+.htl-track li.end .body{border-top-color:var(--clay);background:var(--clay-soft)}
+.htl-ctl{display:flex;align-items:center;gap:14px;margin-top:10px}
+.htl-ctl button{all:unset;cursor:pointer;width:44px;height:44px;border-radius:50%;background:var(--clay);color:#fff;display:grid;place-items:center;font-size:1.2rem;transition:transform .2s}
+.htl-ctl button:hover{transform:scale(1.08)}
+.htl-ctl button:focus-visible{outline:2px solid var(--clay);outline-offset:3px}
+.htl-ctl span{font:500 .82rem var(--f-mono);color:var(--muted)}
+.htl-track li.rv{transform:translateX(40px)}
+.htl-track li.rv.in-view{transform:none}
+@media (max-width:600px){.htl-track li{width:82vw}}
+.nextbtn{background:repeating-conic-gradient(from 0deg at 105% 50%,var(--clay) 0 9deg,color-mix(in srgb,var(--clay) 82%,#000) 9deg 18deg);transition:transform .25s ease,box-shadow .25s ease}
+.nextbtn:hover{transform:translateY(-2px);box-shadow:0 10px 24px color-mix(in srgb,var(--clay) 30%,transparent)}
+.pick.em{background:repeating-conic-gradient(from 0deg at 100% 100%,var(--clay) 0 9deg,color-mix(in srgb,var(--clay) 85%,#000) 9deg 18deg)}
+.swirl-band{background:repeating-conic-gradient(from 10deg at 15% 120%,var(--sw1) 0 9deg,var(--sw2) 9deg 18deg);padding-block:48px}
+.swirl-band .head h2,.swirl-band .head p{color:#fff}
+.swirl-band .eyebrow{color:#fff;opacity:.85}
+
+/* 3D scan placeholders */
+.scans{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.scan{margin:0;display:grid;gap:10px}
+.stage3d{aspect-ratio:4/3;max-width:100%;border-radius:8px;display:grid;place-items:center;position:relative;overflow:hidden;background:var(--sw2)}
+.stage3d::before{content:"";position:absolute;inset:-60%;background:repeating-conic-gradient(from 0deg,var(--sw1) 0 9deg,var(--sw2) 9deg 18deg);animation:spin 60s linear infinite}
+.stage3d .ph{position:relative;background:var(--bg);border-radius:6px;padding:16px 22px;text-align:center;display:grid;gap:4px;max-width:80%;border-top:4px solid var(--clay)}
+.stage3d .ph b{font:500 1.2rem var(--f-display)}
+.stage3d .ph span.muted{font-size:.85rem}
+.scan figcaption{color:var(--muted);font-size:.92rem}
+.swirl-band .scan figcaption{color:#fff}
+.swirl-band .stage3d{background:var(--bg)}
+.swirl-band .stage3d::before{background:repeating-conic-gradient(from 0deg,var(--teal-mist) 0 9deg,var(--bg) 9deg 18deg)}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (max-width:600px){.scans{grid-template-columns:1fr}}
+
+/* Transitions */
+@keyframes viewin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.view:not([hidden]){animation:viewin .45s ease}
+.tabs a,.theme,.btn,.door,.on-page button,.filters button,.tog,.toggle button{transition:background-color .2s,color .2s,border-color .2s,transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.door{transition:transform .25s}
+.door.in-view:hover{transform:translateY(-3px)}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.timeline li.rv{transform:translateX(-20px)}
+.rv.in-view{opacity:1;transform:none}
+.pick.rv.in-view:hover{transform:translateY(-3px)}
+@media (prefers-reduced-motion:reduce){.view:not([hidden]){animation:none}.stage3d::before{animation:none}.rv{opacity:1;transform:none;transition:none}}
+@media (max-width:600px){
+  .cols,.paths,.stagebar{grid-template-columns:1fr}
+  .drugs li{grid-template-columns:1fr}
+  .hero-card{padding:26px}
+  .timeline li{grid-template-columns:1fr;gap:4px;padding-left:24px}
+  .timeline li::before{left:6px}
+  .timeline .yr{text-align:left;padding-left:22px}
+  .timeline .body::before{left:-24px}
+  .timeline .yr::before{content:""}
+}
+</style>
+
+<nav class="top"><div class="bar">
+  <a class="brand" href="#home"><i></i>Understanding<span>Recovery</span></a>
+  <div class="tabs">
+    <a href="#home" data-tab="home">Home</a>
+    <a href="#learn" data-tab="learn">Learn</a>
+    <a href="#substances" data-tab="substances">Substances</a>
+    <a href="#timeline" data-tab="timeline">Timeline</a>
+    <a href="#overdose" data-tab="overdose">Overdose Help</a>
+    <a href="#find-care" data-tab="find-care" class="urgent">Find Care</a>
+  </div>
+  <button class="theme" id="themeBtn" type="button" aria-label="Switch color theme"><svg id="themeIco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span id="themeLbl">Dark</span></button>
+</div></nav>
+
+<!-- HOME -->
+<main class="view" data-view="home">
+  <header class="hero" data-swirl="curve" data-cx=".22" data-cy=".65" data-speed=".8"><div class="wrap">
+    <div class="hero-card">
+      <div class="eyebrow">For Upstate New York and beyond</div>
+      <h1>Addiction is common. <em>Recovery</em> is too.</h1>
+      <p class="lead">Plain-language information for neighbors, families, and anyone curious about substance use and recovery.</p>
+      <div class="btns"><a class="btn primary" href="#learn">Start learning</a><a class="btn ghost" href="#overdose">Overdose help</a></div>
+    </div>
+  </div></header>
+  <section class="leather leather-band"><div class="wrap page">
+    <div class="head"><div class="eyebrow">Start here</div><h2>What brings you here today?</h2></div>
+    <div class="picker">
+      <a class="pick" href="#helping"><b>I'm worried about someone</b><span>Signs to look for and how to start the talk.</span></a>
+      <a class="pick" href="#families"><b>Someone I love is in recovery</b><span>What to expect, and caring for yourself.</span></a>
+      <a class="pick" href="#what"><b>I want to understand addiction</b><span>The basics, myths, and causes.</span></a>
+      <a class="pick em" href="#overdose"><b>Someone may be overdosing</b><span>Call 911, then follow these steps.</span></a>
+    </div>
+  </div></section>
+  <section class="swirl-band" data-swirl="wave" data-cx=".5" data-cy=".5" data-speed=".6"><div class="wrap" style="display:grid;gap:24px">
+    <div class="head"><div class="eyebrow">Look closer</div><h2>Objects of recovery, in 3D</h2><p>Two everyday objects that carry a lot of meaning. Rotate them to see them up close.</p></div>
+    <div class="scans">
+      <figure class="scan"><div class="stage3d" data-stl="narcan.txt" data-rot="x"><div class="ph"><span class="eyebrow">Loading 3D scan</span><b>Narcan nozzle</b><span class="muted">Drag to rotate once added</span></div></div><figcaption>The nozzle of a Narcan nasal spray. Naloxone sprayed through it can reverse an opioid overdose.</figcaption></figure>
+      <figure class="scan"><div class="stage3d" data-stl="token-30.txt" data-color="c58a4a"><div class="ph"><span class="eyebrow">Loading 3D scan</span><b>30-day sobriety token</b><span class="muted">Drag to rotate once added</span></div></div><figcaption>A recovery medallion marking time in recovery.</figcaption></figure>
+    </div>
+  </div></section>
+  <section class="wrap page">
+    <div class="doors">
+      <a class="door" href="#learn"><span class="eyebrow">Learn</span><h3>The basics, one topic at a time</h3><p>Causes, recovery, family support, and how to help.</p></a>
+      <a class="door" href="#timeline"><span class="eyebrow">Timeline</span><h3>Our region's history</h3><p>From the Utica and Binghamton asylums to today's opioid response.</p></a>
+      <a class="door" href="#find-care"><span class="eyebrow">Find care</span><h3>Treatment near you</h3><p>A map of providers across Upstate New York.</p></a>
+    </div>
+  </section>
+</main>
+
+<!-- LEARN HUB -->
+<main class="view" data-view="learn" hidden>
+  <div class="wrap narrow page">
+    <div class="head deco"><div class="medal head-medal" data-swirl="spiral" data-tone="clay" aria-hidden="true"></div><div class="eyebrow">Learn</div><h1>Pick a topic, or start at the top</h1><p class="lead">Each page is short, and a button at the bottom takes you to the next one.</p></div>
+    <ol class="rows">
+      <li><a href="#what"><span class="n">01</span><h3>What addiction is</h3><p>How it affects the brain, plus myths and truths.</p><span class="arr">→</span></a></li>
+      <li><a href="#why"><span class="n">02</span><h3>Why people develop addiction</h3><p>The factors that raise or lower risk.</p><span class="arr">→</span></a></li>
+      <li><a href="#recovery"><span class="n">03</span><h3>What recovery looks like</h3><p>Why recovery isn't a straight line.</p><span class="arr">→</span></a></li>
+      <li><a href="#families"><span class="n">04</span><h3>For friends and family</h3><p>Recovery from the outside, and caring for yourself.</p><span class="arr">→</span></a></li>
+      <li><a href="#helping"><span class="n">05</span><h3>Helping someone who is struggling</h3><p>Signs and how to start the conversation.</p><span class="arr">→</span></a></li>
+    </ol>
+  </div>
+</main>
+
+<!-- WHAT -->
+<main class="view" data-view="what" hidden>
+  <article class="wrap page">
+    <a class="crumb" href="#learn">← All topics</a>
+    <div class="head"><div class="eyebrow">01 · Basics</div><h1>What addiction is</h1></div>
+    <div class="block">
+      <p>Addiction, called <b>substance use disorder</b> in medical settings, is when a person keeps using alcohol or drugs even though it harms their health, relationships, work, or safety.</p>
+      <p>Repeated use changes how the brain handles reward, stress, and self-control. A substance can start to feel necessary just to feel normal, which is why quitting is hard. It ranges from mild to severe, and many people recover.</p>
+    </div>
+    <div class="block"><h2>Myth or truth?</h2><p class="muted">Tap a card to flip it.</p>
+      <div class="flips">
+        <button class="flip" aria-pressed="false"><div class="in"><div class="face front"><span class="tag">Myth</span><p>Addiction is just a lack of willpower.</p><span class="hint">Tap to see the truth ↻</span></div><div class="face back"><span class="tag">Truth</span><p>Addiction involves lasting changes in the brain that make control harder. Willpower alone often isn't enough, and that's no one's moral failing.</p></div></div></button>
+        <button class="flip" aria-pressed="false"><div class="in"><div class="face front"><span class="tag">Myth</span><p>People have to hit "rock bottom" before they can get better.</p><span class="hint">Tap to see the truth ↻</span></div><div class="face back"><span class="tag">Truth</span><p>Help can work at any stage. Getting support earlier usually means less harm to health, family, and work.</p></div></div></button>
+        <button class="flip" aria-pressed="false"><div class="in"><div class="face front"><span class="tag">Myth</span><p>A relapse means treatment failed.</p><span class="hint">Tap to see the truth ↻</span></div><div class="face back"><span class="tag">Truth</span><p>Relapse is common in chronic conditions, like with asthma or diabetes. It can signal that a plan needs adjusting.</p></div></div></button>
+        <button class="flip" aria-pressed="false"><div class="in"><div class="face front"><span class="tag">Myth</span><p>Addiction is a big-city problem.</p><span class="hint">Tap to see the truth ↻</span></div><div class="face back"><span class="tag">Truth</span><p>Rural and small-town Upstate communities have been hit hard by the opioid crisis, often with fewer treatment options nearby.</p></div></div></button>
+        <button class="flip" aria-pressed="false"><div class="in"><div class="face front"><span class="tag">Myth</span><p>Using medication to treat addiction is trading one drug for another.</p><span class="hint">Tap to see the truth ↻</span></div><div class="face back"><span class="tag">Truth</span><p>Medications like buprenorphine and methadone are prescribed treatments that reduce cravings and lower the risk of overdose death.</p></div></div></button>
+        <button class="flip" aria-pressed="false"><div class="in"><div class="face front"><span class="tag">Myth</span><p>You can't help someone until they want help.</p><span class="hint">Tap to see the truth ↻</span></div><div class="face back"><span class="tag">Truth</span><p>Family and friends can make a real difference. Calm, caring conversations can encourage someone to consider treatment.</p></div></div></button>
+      </div>
+    </div>
+    <p class="cite">Sources: <a href="https://nida.nih.gov/publications/drugs-brains-behavior-science-addiction" target="_blank" rel="noopener">NIDA, Drugs, Brains, and Behavior: The Science of Addiction</a> · <a href="https://www.fda.gov/drugs/information-drug-class/information-about-medications-opioid-use-disorder-moud" target="_blank" rel="noopener">FDA, Medications for Opioid Use Disorder</a> · <a href="https://rockinst.org/issue-area/growing-drug-epidemic-new-york/" target="_blank" rel="noopener">Rockefeller Institute</a> · <a href="#sources">All sources</a></p>
+    <a class="nextbtn" href="#why"><div><small>Next section</small><b>Why people develop addiction</b></div><span>→</span></a>
+  </article>
+</main>
+
+<!-- WHY -->
+<main class="view" data-view="why" hidden>
+  <article class="wrap narrow page">
+    <a class="crumb" href="#learn">← All topics</a>
+    <div class="head"><div class="eyebrow">02 · Causes</div><h1>Why people develop addiction</h1><p class="lead">There is no single cause. Usually several factors stack up.</p></div>
+    <ol class="flow">
+      <li><b>Genetics</b><span class="ar"></span><p>Family history shifts the odds, but doesn't decide the outcome.</p></li>
+      <li><b>Early exposure</b><span class="ar"></span><p>Using young, while the brain is still developing, raises later risk.</p></li>
+      <li><b>Trauma and stress</b><span class="ar"></span><p>Abuse, loss, or constant stress can lead people to use to cope.</p></li>
+      <li><b>Mental health</b><span class="ar"></span><p>Anxiety, depression, and PTSD often appear alongside substance use.</p></li>
+      <li><b>Environment</b><span class="ar"></span><p>Easy access, isolation, and few local jobs or activities raise risk.</p></li>
+      <li><b>Medical use</b><span class="ar"></span><p>Some people became dependent on painkillers after an injury or surgery.</p></li>
+    </ol>
+    <div class="block"><h2>Try it: balancing risk and protection</h2><p class="muted">Tap factors on each side and watch the scale. Protective factors can outweigh risk.</p>
+      <div class="balance">
+        <div class="chips risk"><span class="tag">Risk factors</span><button class="tog" aria-pressed="true">Family history</button><button class="tog" aria-pressed="true">Early use</button><button class="tog" aria-pressed="false">Trauma</button><button class="tog" aria-pressed="false">Isolation</button><button class="tog" aria-pressed="false">Easy access</button><button class="tog" aria-pressed="false">Chronic pain</button></div>
+        <svg class="scale" viewBox="0 0 240 160" aria-hidden="true">
+          <path d="M120 70 L100 150 H140 Z" fill="var(--muted)" opacity=".5"/>
+          <g id="beam">
+            <rect x="20" y="66" width="200" height="8" rx="4" fill="var(--ink)"/>
+            <path d="M30 74 V96 M10 96 H50 Q30 116 10 96" stroke="var(--clay)" stroke-width="2" fill="var(--clay-soft)"/>
+            <path d="M210 74 V96 M190 96 H230 Q210 116 190 96" stroke="var(--teal-deep)" stroke-width="2" fill="var(--teal-mist)"/>
+            <circle cx="120" cy="70" r="7" fill="var(--clay)"/>
+          </g>
+          <text class="lbl" x="8" y="135">Risk</text><text class="lbl" x="178" y="135">Protection</text>
+        </svg>
+        <div class="chips prot"><span class="tag">Protective factors</span><button class="tog" aria-pressed="false">Supportive family</button><button class="tog" aria-pressed="false">Trusted mentor</button><button class="tog" aria-pressed="false">Steady work or school</button><button class="tog" aria-pressed="false">Mental health care</button><button class="tog" aria-pressed="false">Community ties</button><button class="tog" aria-pressed="false">Healthy coping</button></div>
+        <p id="balcap">Risk outweighs protection</p>
+      </div>
+      <p class="note"><b>Please note:</b> These factors don't determine who will develop an addiction. Someone with many risk factors may never struggle with substance use, and someone with many protective factors still can. This scale is a simplified picture, not a prediction or a diagnosis.</p>
+    </div>
+    <p class="cite">Sources: <a href="https://nida.nih.gov/publications/drugs-brains-behavior-science-addiction" target="_blank" rel="noopener">NIDA, Drugs, Brains, and Behavior: The Science of Addiction</a> · <a href="#sources">All sources</a></p>
+    <a class="nextbtn" href="#recovery"><div><small>Next section</small><b>What recovery looks like</b></div><span>→</span></a>
+  </article>
+</main>
+
+<!-- SUBSTANCES -->
+<main class="view" data-view="substances" hidden>
+  <article class="wrap narrow page">
+    <div class="head deco"><div class="eyebrow">Substances</div><h1>Ten common substances</h1><p class="lead">Substances widely used or most often tied to harm in the U.S. today, grouped by how they act on the body.</p></div>
+    <div class="key">
+      <div><span class="cat dep">Depressant</span><p>Slows the brain and body.</p></div>
+      <div><span class="cat stim">Stimulant</span><p>"Upper." Speeds things up.</p></div>
+      <div><span class="cat opi">Opioid</span><p>Relieves pain; can stop breathing.</p></div>
+      <div><span class="cat can">Cannabinoid</span><p>Acts on the cannabis system.</p></div>
+      <div><span class="cat hal">Hallucinogen</span><p>Changes perception.</p></div>
+    </div>
+    <div class="filters" role="group" aria-label="Filter by type">
+      <button aria-pressed="true" data-f="all">All</button><button aria-pressed="false" data-f="dep">Depressants</button><button aria-pressed="false" data-f="stim">Stimulants</button><button aria-pressed="false" data-f="opi">Opioids</button><button aria-pressed="false" data-f="other">Other</button>
+    </div>
+    <ul class="drugs">
+      <li data-c="dep"><div class="nm"><b>Alcohol</b><span class="cat dep">Depressant</span></div><div><p>The most widely used substance. Heavy use can damage the liver and heart, and withdrawal can be dangerous without medical help.</p><span class="aka">Beer, wine, liquor</span></div></li>
+      <li data-c="stim"><div class="nm"><b>Nicotine</b><span class="cat stim">Stimulant</span></div><div><p>Highly addictive. Vaping has made nicotine use common among teens and young adults.</p><span class="aka">Cigarettes, vapes, pouches</span></div></li>
+      <li data-c="other"><div class="nm"><b>Cannabis</b><span class="cat can">Cannabinoid</span></div><div><p>Legal for adults 21+ in New York since 2021. Today's products can be much stronger than in the past, and heavy use can lead to dependence.</p><span class="aka">Marijuana, edibles, vapes</span></div></li>
+      <li data-c="opi"><div class="nm"><b>Fentanyl</b><span class="cat opi">Opioid</span></div><div><p>A synthetic opioid far stronger than heroin. It's behind most overdose deaths and is often mixed into other drugs without the user knowing.</p><span class="aka">Fake pills, powder</span></div></li>
+      <li data-c="opi"><div class="nm"><b>Prescription opioids</b><span class="cat opi">Opioid</span></div><div><p>Painkillers prescribed after injury or surgery. Misuse can lead to dependence and overdose.</p><span class="aka">Oxycodone, hydrocodone</span></div></li>
+      <li data-c="opi"><div class="nm"><b>Heroin</b><span class="cat opi">Opioid</span></div><div><p>An illegal opioid. Much of today's supply contains fentanyl, raising overdose risk.</p><span class="aka">Dope, smack</span></div></li>
+      <li data-c="stim"><div class="nm"><b>Methamphetamine</b><span class="cat stim">Stimulant</span></div><div><p>A powerful stimulant causing long-lasting highs. It can harm the heart, teeth, and mental health.</p><span class="aka">Meth, crystal</span></div></li>
+      <li data-c="stim"><div class="nm"><b>Cocaine</b><span class="cat stim">Stimulant</span></div><div><p>A short-acting stimulant. Fentanyl contamination has made cocaine overdoses more common.</p><span class="aka">Coke, crack</span></div></li>
+      <li data-c="dep"><div class="nm"><b>Benzodiazepines</b><span class="cat dep">Depressant</span></div><div><p>Prescribed for anxiety and sleep. Mixing them with opioids or alcohol sharply raises overdose risk.</p><span class="aka">Xanax, Valium, Klonopin</span></div></li>
+      <li data-c="dep"><div class="nm"><b>Xylazine</b><span class="cat dep">Sedative</span></div><div><p>An animal sedative increasingly found mixed with fentanyl in the Northeast. Naloxone doesn't reverse it, but should still be given since fentanyl is usually present.</p><span class="aka">"Tranq"</span></div></li>
+    </ul>
+    <p class="note">Based on recent national survey and overdose trends. Exact rankings vary by year and region.</p>
+    <div class="game" id="game">
+      <div class="gamehead"><div><span class="eyebrow">Matching game</span><h2>Ready? Let's test your knowledge</h2><p class="muted">Drag each substance into its type. You can also tap a substance, then tap a type.</p></div>
+      <div class="gctl"><span id="gscore">0 / 10</span><button id="gshuf" class="btn ghost" type="button">Shuffle</button></div></div>
+      <div class="gpool" id="gpool" aria-label="Substances to sort"></div>
+      <div class="gbins">
+        <div class="gbin" data-c="dep" tabindex="0" role="button" style="--c:var(--teal-deep)"><b>Depressant</b><small>Slows the brain and body</small><div class="gdrop"></div></div>
+        <div class="gbin" data-c="stim" tabindex="0" role="button" style="--c:var(--sun)"><b>Stimulant</b><small>"Upper," speeds things up</small><div class="gdrop"></div></div>
+        <div class="gbin" data-c="opi" tabindex="0" role="button" style="--c:var(--clay)"><b>Opioid</b><small>Relieves pain, can stop breathing</small><div class="gdrop"></div></div>
+        <div class="gbin" data-c="can" tabindex="0" role="button" style="--c:var(--teal)"><b>Cannabinoid</b><small>Acts on the cannabis system</small><div class="gdrop"></div></div>
+      </div>
+      <p class="gmsg" id="gmsg" aria-live="polite"></p>
+    </div>
+    <p class="cite">Sources: <a href="https://nida.nih.gov/research-topics/commonly-used-drugs-charts" target="_blank" rel="noopener">NIDA, Commonly Used Drugs Charts</a> · <a href="https://nida.nih.gov/research-topics/fentanyl" target="_blank" rel="noopener">NIDA, Fentanyl</a> · <a href="https://nida.nih.gov/research-topics/xylazine" target="_blank" rel="noopener">NIDA, Xylazine</a> · <a href="https://cannabis.ny.gov" target="_blank" rel="noopener">NYS Office of Cannabis Management</a> · <a href="#sources">All sources</a></p>
+    <a class="nextbtn" href="#timeline"><div><small>Next section</small><b>Timeline</b></div><span>→</span></a>
+  </article>
+</main>
+
+<!-- RECOVERY -->
+<main class="view" data-view="recovery" hidden>
+  <article class="wrap narrow page">
+    <a class="crumb" href="#learn">← All topics</a>
+    <div class="head"><div class="eyebrow">03 · Recovery</div><h1>What recovery looks like</h1><p class="lead">Recovery is a process of change toward better health and a meaningful life.</p></div>
+    <div class="pathbox block">
+      <h2>It's rarely a straight line</h2>
+      <p class="muted">Progress speeds up, slows down, dips, and climbs again. Tap a point to see a moment.</p>
+      <svg class="pathsvg" id="psvg" viewBox="0 0 700 260" role="img" aria-label="Line chart of a recovery path over time">
+        <line class="axis" x1="30" y1="230" x2="680" y2="230"/><line class="axis" x1="30" y1="20" x2="30" y2="230"/>
+        <text class="lbl" x="34" y="250">Start</text><text class="lbl" x="640" y="250">Time →</text>
+        <text class="lbl" x="38" y="16">Wellbeing ↑</text>
+        <path id="rpath" d=""/>
+        <circle class="goal" cx="660" cy="40" r="9"/>
+      </svg>
+      <div class="caption" id="cap"><b>Tap a point on the path</b><p>Each point shows a common moment in someone's recovery.</p></div>
+      <p class="muted" style="font-size:.85rem">Example paths for illustration, not real people.</p>
+    </div>
+    <div class="block"><h2>Stages people move through</h2>
+      <div class="stagebar"><div><b>Considering</b><span>Weighing change</span></div><div><b>Preparing</b><span>Making a plan</span></div><div><b>Changing</b><span>New routines</span></div><div><b>Maintaining</b><span>Building stability</span></div></div>
+      <p class="muted">People often move back and forth between stages.</p>
+    </div>
+    <div class="block"><h2>Marking milestones</h2>
+      <div class="scans"><figure class="scan"><div class="stage3d" data-stl="token-30.txt" data-color="c58a4a"><div class="ph"><span class="eyebrow">Loading 3D scan</span><b>30-day sobriety token</b><span class="muted">Drag to rotate once added</span></div></div><figcaption>Many recovery groups give tokens or medallions for milestones like 30 days, 6 months, or a year. For many people, they're a reminder of how far they've come.</figcaption></figure>
+      <figure class="scan"><div class="stage3d" data-stl="token-aa.txt" data-color="b9b2a6"><div class="ph"><span class="eyebrow">Loading 3D scan</span><b>Recovery medallion</b><span class="muted">Drag to rotate once added</span></div></div><figcaption>A recovery medallion, often given on anniversaries of sobriety.</figcaption></figure></div>
+    </div>
+    <div class="block"><h2>Paths people take</h2><p class="muted">Many combine several. No one path is right for everyone.</p>
+      <ul class="paths">
+        <li><b>Medical detox</b><span>Supervised withdrawal, important for alcohol and some drugs.</span></li>
+        <li><b>Inpatient / residential</b><span>Living at a facility for structured care.</span></li>
+        <li><b>Outpatient</b><span>Regular counseling while living at home.</span></li>
+        <li><b>Medications</b><span>Buprenorphine, methadone, or naltrexone.</span></li>
+        <li><b>Peer support</b><span>12-step groups, SMART Recovery, peer coaches.</span></li>
+        <li><b>Harm reduction</b><span>Steps that lower risk, like naloxone.</span></li>
+      </ul>
+    </div>
+    <p class="cite">Sources: <a href="https://store.samhsa.gov/sites/default/files/d7/priv/pep12-recdef.pdf" target="_blank" rel="noopener">SAMHSA, Working Definition of Recovery</a> · Stages adapted from Prochaska &amp; DiClemente&#39;s Stages of Change model · <a href="#sources">All sources</a></p>
+    <a class="nextbtn" href="#families"><div><small>Next section</small><b>For friends and family</b></div><span>→</span></a>
+  </article>
+</main>
+
+<!-- FAMILIES -->
+<main class="view" data-view="families" hidden>
+  <article class="wrap narrow page">
+    <a class="crumb" href="#learn">← All topics</a>
+    <div class="head"><div class="eyebrow">04 · Family and friends</div><h1>Recovery from the outside</h1><p class="lead">When someone you love is struggling, you're affected too. Fear, anger, guilt, and hope can all show up in one day.</p></div>
+    <div class="patch leather stitch"><div class="medal" data-swirl="spiral" data-tone="clay" data-speed="1.2"></div><p class="quote">You can't carry someone else's recovery for them, but you can walk beside them. Taking care of yourself is part of helping.</p></div>
+    <div class="block"><h2>Your circle of support</h2><p class="muted">Recovery is stronger with many layers of support. Tap a ring to learn more.</p>
+      <div class="circle-wrap">
+        <svg class="support" viewBox="0 0 340 340" role="img" aria-label="Circle of support diagram">
+          <circle class="ring r4" data-i="0" tabindex="0" cx="170" cy="170" r="165"/><circle class="ring r3" data-i="1" tabindex="0" cx="170" cy="170" r="126"/><circle class="ring r2" data-i="2" tabindex="0" cx="170" cy="170" r="89"/><circle class="ring r1" data-i="4" tabindex="0" cx="170" cy="170" r="52"/>
+          <text x="170" y="30">Community</text><text x="170" y="68">Care team</text><text x="170" y="104">Peers</text><text class="c" x="170" y="166">Your loved</text><text class="c" x="170" y="181">one</text>
+        </svg>
+        <div class="caption" id="supcap"><b>Tap a ring</b><p>Each layer plays a different part. Family and friends sit close to the center, but they don't have to do it alone.</p></div>
+      </div>
+    </div>
+    <div class="cols">
+      <div><span class="tag">What you may notice</span><ul><li><b>Trust rebuilds slowly</b>, sometimes over years.</li><li><b>Moods shift</b> as the brain adjusts.</li><li><b>Routines change</b>: meetings, appointments, new friends.</li><li><b>Setbacks may happen</b>, without erasing progress.</li></ul></div>
+      <div><span class="tag c">Taking care of yourself</span><ul><li>Set clear boundaries and keep them.</li><li>Find your own support: Al-Anon, Nar-Anon, or a counselor.</li><li>Ask about CRAFT, a method that teaches families to encourage treatment.</li><li>Keep up rest, friends, and your own life.</li></ul></div>
+    </div>
+    <p class="cite">Sources: <a href="https://al-anon.org" target="_blank" rel="noopener">Al-Anon</a> · <a href="https://www.nar-anon.org" target="_blank" rel="noopener">Nar-Anon</a> · CRAFT: Meyers &amp; Wolfe, <i>Get Your Loved One Sober</i> (2004) · <a href="#sources">All sources</a></p>
+    <a class="nextbtn" href="#helping"><div><small>Next section</small><b>Helping someone who is struggling</b></div><span>→</span></a>
+  </article>
+</main>
+
+<!-- HELPING -->
+<main class="view" data-view="helping" hidden>
+  <article class="wrap narrow page">
+    <a class="crumb" href="#learn">← All topics</a>
+    <div class="head deco"><div class="medal head-medal" data-swirl="curve" data-tone="clay" aria-hidden="true"></div><div class="eyebrow">05 · Helping</div><h1>Helping someone who may be struggling</h1></div>
+    <div class="cols">
+      <div><span class="tag">Changes in behavior</span><ul><li>Pulling away from people</li><li>Trouble at work or school</li><li>Money problems</li><li>Secretiveness</li></ul></div>
+      <div><span class="tag">Physical signs</span><ul><li>Sleep or appetite changes</li><li>Weight change</li><li>Pupil changes, red eyes</li><li>Shakes or sweats when not using</li></ul></div>
+    </div>
+    <p class="note">These can have other causes. They're a reason to check in, not proof.</p>
+    <div class="block"><h2>Starting the conversation</h2>
+      <div class="cols">
+        <div><span class="tag">Tends to help</span><ul><li>A calm, private, sober moment</li><li>"I've been worried about you"</li><li>Listening more than talking</li><li>Offering to find a provider together</li></ul></div>
+        <div><span class="tag c">Tends to backfire</span><ul><li>Labels like "addict"</li><li>Lecturing or shaming</li><li>Talking while they're intoxicated</li><li>Expecting one talk to fix it</li></ul></div>
+      </div>
+      <p>If they aren't ready, keep the door open. You can call a helpline yourself for advice.</p>
+    </div>
+    <div class="block"><h2>Words that open doors</h2><p class="muted">Tap a card to see a gentler way to say it.</p>
+      <div class="flips say">
+        <button class="flip" aria-pressed="false"><div class="in"><div class="face front"><span class="tag">Instead of</span><p>"You need to stop."</p><span class="hint">Tap for another way ↻</span></div><div class="face back"><span class="tag">Try saying</span><p>"I care about you, and I've been worried. Can we talk?"</p></div></div></button>
+        <button class="flip" aria-pressed="false"><div class="in"><div class="face front"><span class="tag">Instead of</span><p>"You're an addict."</p><span class="hint">Tap for another way ↻</span></div><div class="face back"><span class="tag">Try saying</span><p>"It seems like using has gotten harder to control."</p></div></div></button>
+        <button class="flip" aria-pressed="false"><div class="in"><div class="face front"><span class="tag">Instead of</span><p>"Why are you doing this to us?"</p><span class="hint">Tap for another way ↻</span></div><div class="face back"><span class="tag">Try saying</span><p>"I miss spending time with you. How can I help?"</p></div></div></button>
+      </div>
+    </div>
+    <p class="cite">Sources: <a href="https://nida.nih.gov/publications/drugs-brains-behavior-science-addiction" target="_blank" rel="noopener">NIDA, Drugs, Brains, and Behavior: The Science of Addiction</a> · <a href="https://www.samhsa.gov/find-help/national-helpline" target="_blank" rel="noopener">SAMHSA National Helpline</a> · <a href="#sources">All sources</a></p>
+    <a class="nextbtn" href="#substances"><div><small>Next section</small><b>Common substances</b></div><span>→</span></a>
+  </article>
+</main>
+
+<!-- OVERDOSE -->
+<main class="view" data-view="overdose" hidden>
+  <article class="wrap narrow page">
+    <div class="head"><div class="eyebrow">Overdose help</div><h1>Responding to an overdose</h1><p class="lead">If someone won't wake up or isn't breathing normally, call 911 now.</p></div>
+    <div class="on-page"><button data-jump="od-signs">Signs</button><button data-jump="od-steps">What to do</button><button data-jump="od-law">Naloxone and NY law</button></div>
+    <div class="block" id="od-signs"><h2>Signs</h2>
+      <div class="cols">
+        <div><span class="tag c">Opioid overdose</span><ul><li>Won't wake up or respond</li><li>Slow or stopped breathing</li><li>Blue or gray lips</li><li>Pinpoint pupils</li><li>Gurgling or snoring sounds</li></ul></div>
+        <div><span class="tag c">Other overdoses</span><ul><li><b>Alcohol</b>: vomiting while passed out, slow breathing, cold clammy skin</li><li><b>Stimulants</b>: chest pain, overheating, seizures</li></ul></div>
+      </div>
+    </div>
+    <div class="block" id="od-steps"><h2>What to do</h2>
+      <ol class="steps" id="odsteps">
+        <li><b>Call 911</b><p>Say they aren't breathing or won't wake up. In rural areas, name cross roads or landmarks.</p></li>
+        <li><b>Give naloxone if you have it</b><p>One spray in a nostril. No response in 2–3 minutes? Give another.</p></li>
+        <li><b>Support breathing</b><p>Give rescue breaths or CPR if trained, and follow the dispatcher.</p></li>
+        <li><b>Recovery position</b><p>On their side, top knee bent, so they don't choke.</p></li>
+        <li><b>Stay with them</b><p>Naloxone can wear off before the drugs do.</p></li>
+      </ol>
+    </div>
+    <div class="block" id="od-law"><h2>Naloxone and New York law</h2>
+      <ul>
+        <li><b>Naloxone (Narcan)</b> reverses opioid overdoses. It's sold without a prescription, and NY programs give it out free with short trainings.</li>
+        <li>It's safe to give even if you aren't sure opioids are involved.</li>
+        <li><b>New York's 911 Good Samaritan Law</b> protects people who call for help during an overdose, and the person overdosing, from certain drug and alcohol possession charges. Protection has limits.</li>
+      </ul>
+      <p class="note">General guidance only, not a substitute for first aid training.</p>
+    </div>
+    <div class="block"><h2>Know the nozzle</h2>
+      <figure class="scan"><div class="stage3d" data-stl="narcan.txt" data-rot="x"><div class="ph"><span class="eyebrow">Loading 3D scan</span><b>Narcan nozzle</b><span class="muted">Drag to rotate once added</span></div></div><figcaption>This is the part that goes in the nose. Tip it into one nostril and press the plunger firmly with your thumb.</figcaption></figure>
+    </div>
+    <div class="block"><h2>Watch and learn</h2>
+      <a class="video" href="https://www.youtube.com/watch?v=f8XxXs0pb7g" target="_blank" rel="noopener"><div class="vthumb" data-swirl="rays" data-tone="clay"><span class="play">▶</span></div><div><b>Watch the video</b><span class="muted">Plays on YouTube in a new tab</span></div></a>
+    </div>
+    <p class="cite">Sources: <a href="https://healthweb-back.health.ny.gov/diseases/aids/general/opioid_overdose_prevention/good_samaritan_law.htm" target="_blank" rel="noopener">NYS Dept. of Health, 911 Good Samaritan Law</a> · <a href="https://www.fda.gov/news-events/press-announcements/fda-approves-first-over-counter-naloxone-nasal-spray" target="_blank" rel="noopener">FDA, over-the-counter naloxone (2023)</a> · <a href="https://nida.nih.gov/research-topics/xylazine" target="_blank" rel="noopener">NIDA, Xylazine</a> · <a href="#sources">All sources</a></p>
+    <a class="nextbtn" href="#find-care"><div><small>Get connected</small><b>Find care near you</b></div><span>→</span></a>
+  </article>
+</main>
+
+<!-- TIMELINE -->
+<main class="view" data-view="timeline" hidden>
+  <div class="wrap page">
+    <div class="head deco"><div class="eyebrow">Timeline</div><h1>Timeline</h1><h2 style="color:var(--clay-ink);font-weight:500">Specific to Upstate New York</h2><p class="lead">Some of the country's earliest treatment efforts started in our region. Scroll sideways to move through time.</p></div>
+    <div class="htl-wrap">
+    <div class="htl-line"><i id="tlfill"></i></div>
+    <div class="htl" id="tl" tabindex="0" aria-label="Timeline, scroll horizontally">
+    <ol class="htl-track">
+      <li><span class="yr">1777</span><div class="body"><span class="place">Continental Army</span><h3>Early temperance concerns</h3><p>Dr. Benjamin Rush, Physician General of the Continental Army, warned against distilled spirits as drunkenness rose among troops. It's one of the earliest official records of concern about substance use in the new nation.</p><a class="src" href="https://for-ny.org/addiction-recovery-in-nys-history/" target="_blank" rel="noopener">Source: Friends of Recovery – NY</a></div></li>
+      <li><span class="yr">1836–43</span><div class="body"><span class="place">Utica</span><h3>The asylum era</h3><p>The state legislature authorized the State Lunatic Asylum at Utica in 1836, and it opened in 1843. It began a state-run system of mental health care that later expanded across Upstate.</p><a class="src" href="https://www.archives.nysed.gov/node/361041" target="_blank" rel="noopener">Source: NYS Archives</a></div></li>
+      <li><span class="yr">1864</span><div class="body"><span class="place">Binghamton</span><h3>First inebriate asylum</h3><p>The New York State Inebriate Asylum in Binghamton became the country's first facility built to treat alcoholism as a medical condition. It also treated addiction to opium and morphine.</p><a class="src" href="https://pahs.unt.edu/images/-departments/rhs/rtp/3-history-of-addiction-and-recovery/handout-2.pdf" target="_blank" rel="noopener">Source: UNT history handout</a></div></li>
+      <li><span class="yr">1934–39</span><div class="body"><span class="place">New York · Akron</span><h3>Birth of Alcoholics Anonymous</h3><p>New Yorker Bill Wilson got sober in 1934 and co-founded AA in Akron, Ohio, in 1935. The Big Book was published in New York in 1939, and the <i>Grapevine</i> magazine followed in 1944.</p><a class="src" href="https://www.shatterproof.org/blog/history-addiction" target="_blank" rel="noopener">Source: Shatterproof</a></div></li>
+      <li><span class="yr">Mid-1900s</span><div class="body"><span class="place">Elmira</span><h3>Youth and the courts</h3><p>The Elmira Reception Center took in young people sentenced by the courts, including some with drug offenses, and offered early forms of counseling and medical oversight.</p><a class="src" href="https://whiteplainslibrary.org/2017/11/local-history-addicts-addiction-pt-2/" target="_blank" rel="noopener">Source: White Plains Library</a></div></li>
+      <li><span class="yr">2010s–now</span><div class="body"><span class="place">Statewide</span><h3>The opioid and fentanyl crisis</h3><p>Upstate communities saw sharp rises in heroin and prescription opioid overdoses. The state responded with real-time prescription monitoring, a 7-day limit on first opioid prescriptions for acute pain, wider naloxone access, and more treatment beds.</p><a class="src" href="https://rockinst.org/issue-area/growing-drug-epidemic-new-york/" target="_blank" rel="noopener">Source: Rockefeller Institute</a></div></li>
+      <li class="end"><span class="yr">Today</span><div class="body"><span class="place">Upstate NY</span><h3>The next chapter</h3><p>Every person who learns, helps a neighbor, or reaches out for care is part of this story.</p><a href="#find-care">Find care near you →</a></div></li>
+    </ol>
+    </div>
+    </div>
+    <div class="htl-ctl"><button id="tlPrev" type="button" aria-label="Earlier">←</button><button id="tlNext" type="button" aria-label="Later">→</button><span>Scroll, drag, or use the arrows</span></div>
+    <a class="nextbtn" href="#overdose"><div><small>Next section</small><b>Overdose help</b></div><span>→</span></a>
+  </div>
+</main>
+
+<!-- FIND CARE -->
+<main class="view" data-view="find-care" hidden>
+  <div class="wrap page">
+    <div class="head deco"><div class="eyebrow">Find care</div><h1>Rehabilitation and nursing centers</h1><p class="lead">360 centers across New York State, starting with Upstate. Tap a town on the map or in the list to see its centers.</p></div>
+    <p class="note">These are skilled nursing and rehabilitation centers, which mainly offer medical rehabilitation and long-term care. For addiction treatment programs, call the NY HOPEline or search <a href="https://findtreatment.gov" target="_blank" rel="noopener">FindTreatment.gov</a>.</p>
+    <div class="map-shell">
+      <aside class="map-side">
+        <div><label for="region">Region</label><select id="region"><option value="up">All Upstate NY</option><option value="wny">Western NY</option><option value="fl">Finger Lakes</option><option value="cny">Central NY</option><option value="st">Southern Tier</option><option value="mv">Mohawk Valley</option><option value="nc">North Country</option><option value="cap">Capital Region</option><option value="hv">Hudson Valley</option><option value="nyc">New York City</option><option value="li">Long Island</option><option value="all">Statewide</option></select></div>
+        <div><label for="q">Search</label><input id="q" type="search" placeholder="Town or center name" autocomplete="off"></div>
+        <div class="mcount" id="mcount"></div>
+        <ul class="mlist" id="mlist"></ul>
+      </aside>
+      <div class="map-canvas" id="mapc">
+        <svg id="nymap" viewBox="0 0 600 465" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Map of New York State with rehabilitation and nursing centers by town"></svg>
+        <div class="mzoom"><button id="zin" type="button" aria-label="Zoom in">+</button><button id="zout" type="button" aria-label="Zoom out">−</button></div>
+        <div class="coords" id="mcoords">Hover a town</div>
+        <div class="mpop" id="mpop" hidden><button type="button" class="mx" id="mx" aria-label="Close">×</button><b id="mpt"></b><ul id="mpl"></ul></div>
+      </div>
+    </div>
+    <p class="cite">Source: facility list provided by the project team. Dots mark each town's center, not exact street addresses. Map outline simplified. <a href="#sources">All sources</a></p>
+    <div class="lines">
+      <div class="line"><b>NY HOPEline</b><code>1-877-846-7369</code><span>Call, or text 467369 · 24/7</span></div>
+      <div class="line"><b>SAMHSA Helpline</b><code>1-800-662-4357</code><span>Treatment referrals · 24/7</span></div>
+      <div class="line"><b>Emergency</b><code>911</code><span>Overdose or immediate danger</span></div>
+    </div>
+  </div>
+</main>
+
+<!-- SOURCES -->
+<main class="view" data-view="sources" hidden>
+  <div class="wrap narrow page">
+    <div class="head deco"><div class="medal head-medal" data-swirl="rays" aria-hidden="true"></div><div class="eyebrow">Sources</div><h1>Where our information comes from</h1><p class="lead">Every fact on this site is drawn from public health agencies, state records, and published research.</p></div>
+    <div class="srcgrp"><h2>Addiction and recovery basics</h2><ol>
+      <li>National Institute on Drug Abuse. <a href="https://nida.nih.gov/publications/drugs-brains-behavior-science-addiction" target="_blank" rel="noopener">Drugs, Brains, and Behavior: The Science of Addiction</a>.</li>
+      <li>U.S. Food and Drug Administration. <a href="https://www.fda.gov/drugs/information-drug-class/information-about-medications-opioid-use-disorder-moud" target="_blank" rel="noopener">Information about Medications for Opioid Use Disorder</a>.</li>
+      <li>SAMHSA. <a href="https://store.samhsa.gov/sites/default/files/d7/priv/pep12-recdef.pdf" target="_blank" rel="noopener">SAMHSA's Working Definition of Recovery</a> (PEP12-RECDEF).</li>
+      <li>Prochaska, J. O., &amp; DiClemente, C. C. (1983). Stages and processes of self-change of smoking. <i>Journal of Consulting and Clinical Psychology</i>, 51(3), 390–395.</li>
+      <li>Meyers, R. J., &amp; Wolfe, B. L. (2004). <i>Get Your Loved One Sober: Alternatives to Nagging, Pleading, and Threatening</i>. Hazelden.</li>
+      <li><a href="https://al-anon.org" target="_blank" rel="noopener">Al-Anon Family Groups</a> and <a href="https://www.nar-anon.org" target="_blank" rel="noopener">Nar-Anon Family Groups</a>.</li>
+    </ol></div>
+    <div class="srcgrp"><h2>Common substances</h2><ol>
+      <li>NIDA. <a href="https://nida.nih.gov/research-topics/commonly-used-drugs-charts" target="_blank" rel="noopener">Commonly Used Drugs Charts</a>.</li>
+      <li>NIDA. <a href="https://nida.nih.gov/research-topics/fentanyl" target="_blank" rel="noopener">Fentanyl</a>.</li>
+      <li>NIDA. <a href="https://nida.nih.gov/research-topics/xylazine" target="_blank" rel="noopener">Xylazine</a>.</li>
+      <li>NYS Office of Cannabis Management. <a href="https://cannabis.ny.gov" target="_blank" rel="noopener">cannabis.ny.gov</a> (adult-use legalization, 2021).</li>
+    </ol></div>
+    <div class="srcgrp"><h2>Overdose response and New York law</h2><ol>
+      <li>NYS Department of Health. <a href="https://healthweb-back.health.ny.gov/diseases/aids/general/opioid_overdose_prevention/good_samaritan_law.htm" target="_blank" rel="noopener">New York State's 911 Good Samaritan Law Protects You</a>.</li>
+      <li>FDA (2023). <a href="https://www.fda.gov/news-events/press-announcements/fda-approves-first-over-counter-naloxone-nasal-spray" target="_blank" rel="noopener">FDA Approves First Over-the-Counter Naloxone Nasal Spray</a>.</li>
+      <li>NYS Department of Health. <a href="https://health.ny.gov/professionals/narcotic/laws_and_regulations/docs/combat_heroin_legislation_faq.pdf" target="_blank" rel="noopener">2016 Combat Heroin Legislation FAQ</a> (7-day limit on initial opioid prescriptions for acute pain).</li>
+    </ol></div>
+    <div class="srcgrp"><h2>Upstate New York timeline</h2><ol>
+      <li>Friends of Recovery – New York. <a href="https://for-ny.org/addiction-recovery-in-nys-history/" target="_blank" rel="noopener">Addiction &amp; Recovery in NYS History</a>.</li>
+      <li>New York State Archives. <a href="https://www.archives.nysed.gov/node/361041" target="_blank" rel="noopener">Utica State Hospital records</a>.</li>
+      <li>University of North Texas Health Science Center. <a href="https://pahs.unt.edu/images/-departments/rhs/rtp/3-history-of-addiction-and-recovery/handout-2.pdf" target="_blank" rel="noopener">History of Addiction and Recovery, Handout 2</a>.</li>
+      <li>Shatterproof. <a href="https://www.shatterproof.org/blog/history-addiction" target="_blank" rel="noopener">The History of Addiction</a>.</li>
+      <li>White Plains Public Library. <a href="https://whiteplainslibrary.org/2017/11/local-history-addicts-addiction-pt-2/" target="_blank" rel="noopener">Local History: Addicts &amp; Addiction, Part 2</a>.</li>
+      <li>Rockefeller Institute of Government. <a href="https://rockinst.org/issue-area/growing-drug-epidemic-new-york/" target="_blank" rel="noopener">The Growing Drug Epidemic in New York</a>.</li>
+    </ol></div>
+    <div class="srcgrp"><h2>Helplines and care</h2><ol>
+      <li>NYS Office of Addiction Services and Supports. <a href="https://oasas.ny.gov/HOPELine" target="_blank" rel="noopener">NY HOPEline</a>.</li>
+      <li>SAMHSA. <a href="https://www.samhsa.gov/find-help/national-helpline" target="_blank" rel="noopener">National Helpline</a> and <a href="https://findtreatment.gov" target="_blank" rel="noopener">FindTreatment.gov</a>.</li>
+      <li><a href="https://988lifeline.org" target="_blank" rel="noopener">988 Suicide &amp; Crisis Lifeline</a>.</li>
+      <li>Rehabilitation and nursing center list: provided by the project team. Town locations are approximate.</li>
+    </ol></div>
+    <div class="srcgrp"><h2>Media</h2><ol>
+      <li>3D scan of a Narcan nasal spray nozzle (a prop for clinical simulation), scanned by the project team.</li>
+      <li><a href="https://www.youtube.com/watch?v=f8XxXs0pb7g" target="_blank" rel="noopener">Video on YouTube</a>.</li>
+    </ol></div>
+  </div>
+</main>
+
+<div class="grain" aria-hidden="true"></div>
+<footer class="leather"><div class="wrap"><span>Understanding Recovery · MND-613 · <a href="#sources">Sources</a></span><span>General education, not medical advice. In an emergency, call 911.</span></div></footer>
+
+<script>
+(()=>{
+const root=document.documentElement,lbl=document.getElementById('themeLbl'),ico=document.getElementById('themeIco');
+const sysDark=()=>matchMedia('(prefers-color-scheme: dark)').matches;
+const isDark=()=>root.dataset.theme?root.dataset.theme==='dark':sysDark();
+const moon='<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',sun='<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>';
+function sync(){const d=isDark();lbl.textContent=d?'Light':'Dark';ico.innerHTML=d?sun:moon;readCols();}
+var cols={};
+function readCols(){const s=getComputedStyle(root);cols={t1:s.getPropertyValue('--sw1').trim(),t2:s.getPropertyValue('--sw2').trim(),c1:s.getPropertyValue('--clay').trim(),c2:s.getPropertyValue('--clay-ink').trim()};}
+// Page-top swirl ribbons, cycling through shapes
+const shapes=['rays','curve','wave','spiral'];
+[...document.querySelectorAll('.view:not([data-view="home"])')].forEach((v,i)=>{const r=document.createElement('div');r.className='ribbon';r.setAttribute('aria-hidden','true');r.dataset.swirl=shapes[i%4];r.dataset.cx=String([.85,.1,.5,.9][i%4]);r.dataset.cy=String([1.4,1.2,.5,.5][i%4]);v.prepend(r);});
+// Animated swirls
+const SW=[];
+document.querySelectorAll('[data-swirl]').forEach(el=>{const c=document.createElement('canvas');c.className='swc';c.setAttribute('aria-hidden','true');el.prepend(c);SW.push({el,c,ctx:c.getContext('2d'),type:el.dataset.swirl,tone:el.dataset.tone,cx:+(el.dataset.cx||.5),cy:+(el.dataset.cy||.5),sp:+(el.dataset.speed||1),w:0,h:0,vis:true});});
+function drawSw(o,t){const w=o.el.clientWidth,h=o.el.clientHeight;if(!w||!h)return;const dpr=Math.min(devicePixelRatio||1,1.5);
+  if(w!==o.w||h!==o.h){o.w=w;o.h=h;o.c.width=w*dpr;o.c.height=h*dpr;}
+  const x=o.ctx;x.setTransform(dpr,0,0,dpr,0,0);
+  const A=o.tone==='clay'?cols.c2:cols.t2,B=o.tone==='clay'?cols.c1:cols.t1;
+  x.fillStyle=A;x.fillRect(0,0,w,h);x.fillStyle=B;x.strokeStyle=B;
+  const cx=w*o.cx,cy=h*o.cy,R=Math.hypot(Math.max(cx,w-cx),Math.max(cy,h-cy))+4,S=Math.max(w,h)/2,rot=t*o.sp;
+  if(o.type==='spiral'){const g=Math.max(Math.min(S,R),40)/4.5,b=g/(2*Math.PI);x.lineWidth=g/2;x.beginPath();
+    for(let th=0;th<R/b+6;th+=.06){const r=b*th,a=th-rot*4;const px=cx+r*Math.cos(a),py=cy+r*Math.sin(a);th?x.lineTo(px,py):x.moveTo(px,py);}x.stroke();return;}
+  const n=o.type==='rays'?16:14,half=Math.PI/n;
+  const f=o.type==='curve'?(r=>r/S*1.5):o.type==='wave'?(r=>.38*Math.sin(r/S*5)):(()=>0);
+  const st=o.type==='rays'?1:32;
+  for(let i=0;i<n;i++){const a=rot+i*2*half;x.beginPath();x.moveTo(cx,cy);
+    for(let k=1;k<=st;k++){const r=R*k/st,th=a+f(r);x.lineTo(cx+r*Math.cos(th),cy+r*Math.sin(th));}
+    for(let k=st;k>=1;k--){const r=R*k/st,th=a+half+f(r);x.lineTo(cx+r*Math.cos(th),cy+r*Math.sin(th));}
+    x.closePath();x.fill();}}
+if('IntersectionObserver' in window){const vo=new IntersectionObserver(es=>es.forEach(e=>{const o=SW.find(s=>s.el===e.target);if(o)o.vis=e.isIntersecting;}));SW.forEach(o=>vo.observe(o.el));}
+const rmq=matchMedia('(prefers-reduced-motion: reduce)');let fr=0;
+function loop(ts){if(fr++%60===0)readCols();const t=rmq.matches?0:ts*0.00005;SW.forEach(o=>{if(o.vis&&o.el.offsetParent!==null)drawSw(o,t);});requestAnimationFrame(loop);}
+try{const s=localStorage.getItem('theme');if(s)root.dataset.theme=s;}catch(e){}
+document.getElementById('themeBtn').addEventListener('click',()=>{const t=isDark()?'light':'dark';root.dataset.theme=t;try{localStorage.setItem('theme',t);}catch(e){}sync();});
+sync();requestAnimationFrame(loop);
+
+const views=[...document.querySelectorAll('.view')];
+const learnSet=['what','why','recovery','families','helping'];
+function route(){let v=location.hash.slice(1)||'home';if(!views.some(x=>x.dataset.view===v))v='home';
+  views.forEach(x=>x.hidden=x.dataset.view!==v);
+  const tab=learnSet.includes(v)?'learn':v;
+  document.querySelectorAll('.tabs a').forEach(a=>a.dataset.tab===tab?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  window.scrollTo(0,0);}
+window.addEventListener('hashchange',route);route();
+
+document.addEventListener('click',e=>{const b=e.target.closest('[data-jump]');if(!b)return;const el=document.getElementById(b.dataset.jump);if(el)el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});});
+
+// Flip cards
+document.querySelectorAll('.flip').forEach(f=>f.addEventListener('click',()=>f.setAttribute('aria-pressed',f.getAttribute('aria-pressed')==='true'?'false':'true')));
+
+// Substance filter
+const fb=[...document.querySelectorAll('.filters button')];
+fb.forEach(b=>b.addEventListener('click',()=>{fb.forEach(x=>x.setAttribute('aria-pressed',x===b));const f=b.dataset.f;
+  document.querySelectorAll('.drugs li').forEach(li=>li.hidden=!(f==='all'||li.dataset.c===f));}));
+
+// Recovery path
+const svg=document.getElementById('psvg'),path=document.getElementById('rpath'),cap=document.getElementById('cap');
+const PTS=[[40,215,'Deciding to change','After years of weighing it.'],[120,175,'Starting treatment','Detox, then outpatient counseling.'],[220,85,'Fast early progress','Health and mood improve quickly.'],[285,212,'A major relapse','A sharp drop after a job loss. Painful, but common.'],[370,178,'Starting again','Trying a new kind of support.'],[450,150,'Through a hard winter','A dip as isolation brings cravings back, then recovery.'],[505,122,'Finding a routine','Work and family life settle down.'],[560,92,'Steady rebuilding','Gains come faster as trust returns.'],[650,45,'A meaningful life','Recovery becomes part of daily life.']];
+const SEG=[['straight line',u=>u,'Steady, even progress.'],['logarithmic',u=>Math.log(1+9*u)/Math.log(10),'Fast gains at first, then slower.'],['exponential',u=>(Math.exp(4*u)-1)/(Math.exp(4)-1),'Holds on, then drops suddenly.'],['S-curve',u=>{const s=x=>1/(1+Math.exp(-10*(x-.5)));return (s(u)-s(0))/(s(1)-s(0));},'Slow, then quick, then steady.'],['V-shape',u=>u-2*(1-Math.abs(2*u-1)),'Down sharply, then back up.'],['wave',u=>u+.35*Math.sin(u*Math.PI*2),'Ups and downs along the way.'],['parabola',u=>u*u,'Starts slow, then speeds up.'],['hyperbola',u=>u*1.15/(u+.15),'Big early climb that levels off.']];
+let pd='',lab='';
+for(let i=0;i<SEG.length;i++){const [x0,y0]=PTS[i],[x1,y1]=PTS[i+1],e=SEG[i][1];for(let k=0;k<=30;k++){const u=k/30;pd+=(i+k?'L':'M')+(x0+(x1-x0)*u).toFixed(1)+' '+Math.min(228,y0+(y1-y0)*e(u)).toFixed(1);}}
+path.setAttribute('d',pd);
+if(0)SEG.forEach((s,i)=>{const [x0,y0]=PTS[i],[x1,y1]=PTS[i+1];const t=document.createElementNS('http://www.w3.org/2000/svg','text');t.setAttribute('class','seglbl');const ov={2:[294,150,'start']}[i];t.setAttribute('x',ov?ov[0]:(x0+x1)/2);t.setAttribute('y',ov?ov[1]:Math.min(y0,y1)-14);t.setAttribute('text-anchor',ov?ov[2]:'middle');t.textContent=s[0];svg.appendChild(t);});
+if(!rmq.matches){const L=path.getTotalLength();path.style.strokeDasharray=L;path.style.strokeDashoffset=L;new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();path.style.transition='stroke-dashoffset 2.2s ease';path.style.strokeDashoffset=0;}}).observe(svg);}
+const dots=PTS.map(([x,y,t,n],i)=>{const c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('class','pt');c.setAttribute('cx',x);c.setAttribute('cy',y);c.setAttribute('r',8);c.setAttribute('tabindex','0');c.setAttribute('aria-label',t);
+  const pick=()=>{dots.forEach(p=>p.classList.remove('on'));c.classList.add('on');cap.innerHTML=`<b>${t}</b><p>${n}</p>`;};
+  c.addEventListener('click',pick);c.addEventListener('mouseenter',pick);c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick();}});
+  svg.appendChild(c);return c;});
+cap.innerHTML='<b>Tap a point on the path</b><p>Each point is a moment in one example recovery.</p>';
+
+// Balance scale
+const togs=[...document.querySelectorAll('.tog')],beam=document.getElementById('beam'),bc=document.getElementById('balcap');
+function bal(){const r=document.querySelectorAll('.risk .tog[aria-pressed="true"]').length,p=document.querySelectorAll('.prot .tog[aria-pressed="true"]').length;
+  const a=Math.max(-18,Math.min(18,(p-r)*4));beam.style.transform=`rotate(${a}deg)`;
+  bc.textContent=r>p?'Risk outweighs protection':p>r?'Protection outweighs risk':'Risk and protection are balanced';}
+togs.forEach(t=>t.addEventListener('click',()=>{t.setAttribute('aria-pressed',t.getAttribute('aria-pressed')!=='true');bal();}));bal();
+
+// Scroll reveal
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in-view');io.unobserve(e.target);}}),{threshold:.15});
+  document.querySelectorAll('.htl-track li,.page > .block,article > .block,.flow li,.drugs li,.rows li,.door,.pick,.scan,.flip,.stage').forEach(el=>{
+    const i=[...el.parentElement.children].indexOf(el);el.style.transitionDelay=(i%6)*70+'ms';el.classList.add('rv');io.observe(el);});
+}
+
+// Horizontal timeline
+const sc=document.getElementById('tl'),tf=document.getElementById('tlfill'),tli=[...sc.querySelectorAll('li')];
+function tupd(){const m=sc.scrollWidth-sc.clientWidth;tf.style.width=(m>0?sc.scrollLeft/m*100:0)+'%';const b=sc.getBoundingClientRect(),mid=b.left+Math.min(b.width/2,360);tli.forEach(li=>{const r=li.getBoundingClientRect();li.classList.toggle('on',r.left<=mid&&r.right>mid);});}
+sc.addEventListener('scroll',tupd,{passive:true});window.addEventListener('resize',tupd);window.addEventListener('hashchange',()=>requestAnimationFrame(tupd));
+sc.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){const m=sc.scrollWidth-sc.clientWidth;if((e.deltaY>0&&sc.scrollLeft<m-1)||(e.deltaY<0&&sc.scrollLeft>0)){e.preventDefault();sc.scrollLeft+=e.deltaY;}}},{passive:false});
+let dx=null,sl0=0,moved=false;
+sc.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;dx=e.clientX;sl0=sc.scrollLeft;moved=false;});
+window.addEventListener('pointermove',e=>{if(dx===null)return;const d=e.clientX-dx;if(Math.abs(d)>4){moved=true;sc.classList.add('drag');}sc.scrollLeft=sl0-d;});
+window.addEventListener('pointerup',()=>{dx=null;sc.classList.remove('drag');});
+sc.addEventListener('click',e=>{if(moved){e.preventDefault();moved=false;}},true);
+const sb=d=>{const cur=sc.scrollLeft,offs=tli.map(li=>li.offsetLeft);let t=d>0?offs.find(o=>o>cur+5):offs.slice().reverse().find(o=>o<cur-5);if(t===undefined)t=d>0?sc.scrollWidth:0;sc.style.scrollSnapType='none';sc.scrollTo({left:t,behavior:rmq.matches?'auto':'smooth'});clearTimeout(sb.k);sb.k=setTimeout(()=>{sc.style.scrollSnapType='';},800);};
+document.getElementById('tlPrev').addEventListener('click',()=>sb(-1));document.getElementById('tlNext').addEventListener('click',()=>sb(1));
+sc.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();sb(1);}if(e.key==='ArrowLeft'){e.preventDefault();sb(-1);}});
+tupd();
+
+
+// NY map
+(function(){
+const D=[{"c":"Albany","la":42.65,"lo":-73.76,"r":"cap","f":["Hudson Park Rehabilitation and Nursing Center","Shaker Place Rehabilitation & Nursing Center"]},{"c":"Allegany","la":42.09,"lo":-78.49,"r":"wny","f":["Absolut Care of Allegany"]},{"c":"Amityville","la":40.68,"lo":-73.42,"r":"li","f":["Dominican Village","Massapequa Center Rehabilitation & Nursing"]},{"c":"Amsterdam","la":42.94,"lo":-74.19,"r":"cap","f":["Capstone Center for Rehabilitation and Nursing","River Ridge Living Center","The Sentinel of Amsterdam"]},{"c":"Argyle","la":43.24,"lo":-73.49,"r":"cap","f":["Washington Center for Rehabilitation and Healthcare"]},{"c":"Arverne","la":40.59,"lo":-73.79,"r":"nyc","f":["Lawrence Nursing Care Center Inc.","Ocean Gardens Care Center","Resort Nursing Home"]},{"c":"Astoria","la":40.77,"lo":-73.93,"r":"nyc","f":["New York Center for Rehab Care"]},{"c":"Auburn","la":42.93,"lo":-76.57,"r":"cny","f":["Auburn Rehabilitation & Nursing Center","Westminster Manor"]},{"c":"Avon","la":42.91,"lo":-77.75,"r":"fl","f":["Avon Nursing & Rehabilitation"]},{"c":"Batavia","la":43.0,"lo":-78.19,"r":"wny","f":["Western NYS Veterans Home"]},{"c":"Bath","la":42.34,"lo":-77.32,"r":"fl","f":["Steuben Center"]},{"c":"Bayshore","la":40.73,"lo":-73.25,"r":"li","f":["Sunrise Manor Center for Nursing & Rehab"]},{"c":"Bayside","la":40.77,"lo":-73.77,"r":"nyc","f":["St. Mary's Hospital for Children"]},{"c":"Beacon","la":41.5,"lo":-73.97,"r":"hv","f":["Hedgewood Home for Adults"]},{"c":"Bohemia","la":40.77,"lo":-73.12,"r":"li","f":["The Arbors at Bohemia"]},{"c":"Brewster","la":41.4,"lo":-73.62,"r":"hv","f":["Putnam Ridge"]},{"c":"Bronx","la":40.84,"lo":-73.87,"r":"nyc","f":["Bainbridge Nursing & Rehab Center","Beth Abraham Center for Rehabilitation and Nursing","Bronx Center for Rehab. and Healthcare","Bronx Gardens Rehabilitation & Nursing Center","BronxCare Special Care Center","East Haven Nursing & Rehab Center","Eastchester Rehab and Health Care Center","Fordham Nursing & Rehabilitation Center","Gold Crest Care Center","Hope Center","Hudson Pointe at Riverdale Ctr for Nsg & Rehab","Independence Care Center","Kings Harbor Multicare Center","Laconia Nursing Home","Manhattanville Rehab & Health Care LLC","Morningside Assisted Living Program","Morningside Nursing and Rehabilitation Center","Morris Park Rehab & Nursing Center","Mosholu Parkway Nursing & Rehab Center","New Riverdale Rehab and Nursing","Pinnacle Multicare Nursing & Rehab Center","Prestige Nursing Care & Rehab Center","Regeis Care Center","RiverSpring Assisted Living","St. Patrick's Home","The Plaza Rehab and Nursing Center","Throgs Neck Rehabilitation & Nursing Ctr","Triboro Center for Rehabilitation & Nursing","University Center","Wayne Center for Nursing & Rehab","Williamsbridge Center","Workmens Circle Multicare Center"]},{"c":"Brookhaven","la":40.78,"lo":-72.92,"r":"li","f":["Bellhaven Center for Rehab. & Nursing"]},{"c":"Brooklyn","la":40.65,"lo":-73.95,"r":"nyc","f":["Bedford Center for Nursing & Rehab","Bensonhurst Center for Rehabilitation & Health Care","Boro Park Center for Rehab. & Healthcare","Brookdale Hospital Medical Center ALP","Brooklyn - Queens Nursing Home","Brooklyn Adult Care Center","Brooklyn Center for Rehab","Brooklyn Gardens Nursing & Rehab","Bushwick Center for Rehab and Health Care","Caton Park Rehabilitation and Nursing Center","Cobble Hill Health Center","Concord Nursing and Rehabilitation Center","Crown Heights Center for Nursing and Rehabilitation","Ditmas Park Care Center","Downtown Brooklyn Nursing & Rehabilitation Center","Four Seasons Nursing & Rehab. Center","Garden of Eden Home","Hamilton Park Nursing and Rehab Center","Hopkins Center for Rehab & Healthcare","King David Center for Nursing & Rehab","Kings Adult Care Center","Linden Center for Nursing and Rehabilitation","Mermaid Manor Home for Adults","Moffat Gardens ALP, Inc","New Carlton Rehab Nursing Center LLC","Norwegian Christian Home & Health Care Ctr - ALP","Norwegian Christian Home and Health Center - SNF","Oceanview Manor Home for Adults","Palm Gardens Center for Nursing and Rehab","Saints Joachim & Anne Nursing & Rehab Center","Schulman and Schachne Inst. For Nursing & Rehab.","Sea Crest Health Care Center","Seagate Rehabilitation & Nursing Center","Shore View Nursing and Rehabilitation Center","Spring Creek Rehab & Nsg Care Center","The Chateau At Brooklyn Rehabilitation and Nursing Center","The Heritage Rehabilitation and Health Care Center","The Monarch at Brooklyn Rehabilitation & Nursing"]},{"c":"Buffalo","la":42.89,"lo":-78.88,"r":"wny","f":["Buffalo Center for Rehab and Nursing","Ellicott Center","Safire Rehabilitation of Southtowns","St. Catherine Laboure Health Care Center"]},{"c":"Campbell Hall","la":41.44,"lo":-74.25,"r":"hv","f":["Campbell Hall Rehab Center Inc."]},{"c":"Canandaigua","la":42.89,"lo":-77.28,"r":"fl","f":["Ontario Center"]},{"c":"Carthage","la":43.98,"lo":-75.61,"r":"nc","f":["Carthage Center for Rehabilitation and Nursing"]},{"c":"Castleton-on-Hudson","la":42.53,"lo":-73.75,"r":"cap","f":["Riverside Center for Rehabilitation and Nursing"]},{"c":"Catskill","la":42.22,"lo":-73.86,"r":"cap","f":["The Pines at Catskill Center for Nursing and Rehabilitation"]},{"c":"Center Moriches","la":40.8,"lo":-72.79,"r":"li","f":["Oasis Rehab and Nursing LLC"]},{"c":"Clarence Center","la":43.01,"lo":-78.64,"r":"wny","f":["Bristol Village, Inc."]},{"c":"Clifton Springs","la":42.96,"lo":-77.14,"r":"fl","f":["Ashton Place"]},{"c":"Cohoes","la":42.77,"lo":-73.7,"r":"cap","f":["Millview of Latham"]},{"c":"Commack","la":40.84,"lo":-73.29,"r":"li","f":["Gurwin Jewish Nursing & Rehab Center"]},{"c":"Cooperstown","la":42.7,"lo":-74.92,"r":"mv","f":["Cooperstown Center for Rehabilitation and Nursing"]},{"c":"Corning","la":42.14,"lo":-77.05,"r":"st","f":["Corning Center"]},{"c":"Cortland","la":42.6,"lo":-76.18,"r":"cny","f":["Guthrie Cortland Nursing & Rehab"]},{"c":"Cortlandt Manor","la":41.29,"lo":-73.88,"r":"hv","f":["Cortlandt Healthcare","Yorktown Rehabilitation & Nursing Center"]},{"c":"Croton-on-Hudson","la":41.21,"lo":-73.89,"r":"hv","f":["Sky View Rehabilitation & Health Care"]},{"c":"Delhi","la":42.28,"lo":-74.92,"r":"st","f":["Delhi Rehabilitation and Nursing Center"]},{"c":"Delmar","la":42.62,"lo":-73.83,"r":"cap","f":["Delmar Center for Rehabilitation and Nursing"]},{"c":"Dunkirk","la":42.48,"lo":-79.33,"r":"wny","f":["Dunkirk Rehabilitation & Nursing Center"]},{"c":"East Elmhurst","la":40.76,"lo":-73.87,"r":"nyc","f":["Elm York Assisted Living","Elmhurst Care Center"]},{"c":"East Greenbush","la":42.59,"lo":-73.7,"r":"cap","f":["Evergreen Commons Rehabilitation and Nursing Center"]},{"c":"East Islip","la":40.73,"lo":-73.19,"r":"li","f":["Momentum at South Bay for Rehab & Nursing"]},{"c":"East Syracuse","la":43.07,"lo":-76.08,"r":"cny","f":["Sunnyside Care Center"]},{"c":"Eden","la":42.65,"lo":-78.9,"r":"wny","f":["Eden Rehabilitation & Nursing Center"]},{"c":"Edgemere","la":40.6,"lo":-73.77,"r":"nyc","f":["Rockaway Care Center"]},{"c":"Elizabethtown","la":44.22,"lo":-73.59,"r":"nc","f":["Essex Center for Rehabilitation and Healthcare"]},{"c":"Elmhurst","la":40.74,"lo":-73.88,"r":"nyc","f":["Queens Adult Care Center"]},{"c":"Elmira","la":42.09,"lo":-76.81,"r":"st","f":["Woodbrook Assisted Living Residence, Inc."]},{"c":"Fairport","la":43.1,"lo":-77.44,"r":"fl","f":["Crest Manor Living & Rehab Center"]},{"c":"Far Rockaway","la":40.6,"lo":-73.75,"r":"nyc","f":["Beach Gardens Rehab & Nursing Ctr","Bezalel Rehabilitation & Nursing Center","Brookhaven Rehab & Health Care Center","Far Rockaway Center for Rehabilitation and Nursing","Haven Manor Health Care Center","Peninsula Nursing and Rehabilitation Center","Premier Nursing and Rehab Center of Far Rockaway","Seaview Manor"]},{"c":"Farmingdale","la":40.73,"lo":-73.45,"r":"li","f":["Daleview Care Center"]},{"c":"Fishkill","la":41.54,"lo":-73.9,"r":"hv","f":["Taconic Rehabilitation and Nursing at Hopewell"]},{"c":"Flushing","la":40.76,"lo":-73.83,"r":"nyc","f":["Cliffside Rehab and Residential Health Care Center","Cypress Garden Center for Nursing & Rehabilitation","Long Island Care Center","Rego Park Health Care","Sapphire Center for Rehab & Nursing","The Pavilion at Queens for Rehab & Nursing","Union Plaza Care Center","Waterview Nursing Care Center","Woodcrest Rehab & Residential Healthcare"]},{"c":"Forest Hills","la":40.72,"lo":-73.84,"r":"nyc","f":["Forest View Center for Rehab & Nursing"]},{"c":"Franklin Square","la":40.7,"lo":-73.68,"r":"li","f":["Garden Care Center"]},{"c":"Freeport","la":40.66,"lo":-73.58,"r":"li","f":["Meadowbrook Care Center"]},{"c":"Fresh Meadows","la":40.74,"lo":-73.79,"r":"nyc","f":["Meadow Park Rehab & Health Care Center"]},{"c":"Fulton","la":43.32,"lo":-76.42,"r":"cny","f":["The Maples Assisted Living Facility"]},{"c":"Ghent","la":42.33,"lo":-73.62,"r":"cap","f":["Ghent Rehabilitation and Nursing Center"]},{"c":"Glen Cove","la":40.86,"lo":-73.63,"r":"li","f":["Emerge Nursing and Rehab at Glen Cove","Glen Cove Center for Nursing & Rehab","Glengariff Rehabilitation and Healthcare Center"]},{"c":"Glens Falls","la":43.31,"lo":-73.64,"r":"cap","f":["Glens Falls Center for Rehabilitation and Nursing","The Pines at Glens Falls Center for Nursing and Rehabilitation"]},{"c":"Gloversville","la":43.05,"lo":-74.34,"r":"mv","f":["Fulton Center for Rehabilitation and Healthcare"]},{"c":"Gowanda","la":42.46,"lo":-78.94,"r":"wny","f":["Gowanda Rehab & Nursing Ctr"]},{"c":"Granville","la":43.41,"lo":-73.26,"r":"cap","f":["Granville Center for Rehabilitation and Nursing","Slate Valley Center for Rehabilitation and Nursing"]},{"c":"Great Neck","la":40.8,"lo":-73.73,"r":"li","f":["Highfield Gardens Care Center","The Grand Rehab & Nursing at Great Neck"]},{"c":"Greenburgh","la":41.03,"lo":-73.84,"r":"hv","f":["The Chelsea at Greenburgh"]},{"c":"Hamburg","la":42.72,"lo":-78.83,"r":"wny","f":["Autumn View Health Care Facility"]},{"c":"Haverstraw","la":41.2,"lo":-73.96,"r":"hv","f":["Northern Riverview Health Care Center Inc."]},{"c":"Hempstead","la":40.71,"lo":-73.62,"r":"li","f":["Hempstead Park Nursing Home"]},{"c":"Herkimer","la":43.03,"lo":-74.99,"r":"mv","f":["Foltsbrook Center Nursing and Rehabilitation"]},{"c":"Highland","la":41.72,"lo":-73.96,"r":"hv","f":["Hudson Valley Rehab. & Extended Care Center"]},{"c":"Holmes","la":41.53,"lo":-73.66,"r":"hv","f":["Putnam Nursing & Rehab Center"]},{"c":"Holtsville","la":40.81,"lo":-73.05,"r":"li","f":["Island Nursing & Rehab Center"]},{"c":"Homer","la":42.64,"lo":-76.18,"r":"cny","f":["Elizabeth Brewster House, Inc."]},{"c":"Houghton","la":42.43,"lo":-78.16,"r":"wny","f":["Houghton Rehabilitation & Nursing Center"]},{"c":"Huntington","la":40.87,"lo":-73.43,"r":"li","f":["Carillon Nursing and Rehab. Center","Missionary Sisters of St. Benedict","Pine Forest Center for Rehabilitation and Healthcare"]},{"c":"Hyde Park","la":41.78,"lo":-73.93,"r":"hv","f":["The Eleanor Nursing Care Center"]},{"c":"Ithaca","la":42.44,"lo":-76.5,"r":"cny","f":["Oak Hill Rehabilitation and Nursing Care Center"]},{"c":"Jamaica","la":40.7,"lo":-73.79,"r":"nyc","f":["Hollis Park Manor","Holliswood Center for Rehabilitation and Healthcare","Margaret Tietz Nursing and Rehabilitation Center"]},{"c":"Jamaica Estates","la":40.72,"lo":-73.78,"r":"nyc","f":["Hillside Manor Rehab & Extended CC LLC"]},{"c":"Jamaica Hills","la":40.71,"lo":-73.8,"r":"nyc","f":["Chapin Home For The Aging"]},{"c":"Jamesville","la":42.99,"lo":-76.07,"r":"cny","f":["Iroquois Nursing Home Inc."]},{"c":"Kenmore","la":42.97,"lo":-78.87,"r":"wny","f":["McAuley Residence","Schofield Residence"]},{"c":"Kingston","la":41.93,"lo":-74.0,"r":"hv","f":["Golden Hill Nursing & Rehabilitation Center"]},{"c":"Lake Katrine","la":41.99,"lo":-73.99,"r":"hv","f":["Ten Broeck Center for Rehabilitation & Nursing"]},{"c":"LeRoy","la":42.98,"lo":-77.99,"r":"wny","f":["LeRoy Village Green Residential HCF Inc."]},{"c":"Liberty","la":41.8,"lo":-74.75,"r":"hv","f":["Achieve Rehab & Nursing Facility"]},{"c":"Little Falls","la":43.04,"lo":-74.86,"r":"mv","f":["Alpine Rehab & Nursing Ctr"]},{"c":"Livingston","la":42.14,"lo":-73.78,"r":"cap","f":["Livingston Hills Nursing & Rehabilitation Center"]},{"c":"Livonia","la":42.82,"lo":-77.67,"r":"fl","f":["Conesus Lake Nursing & Rehabilitation"]},{"c":"Lockport","la":43.17,"lo":-78.69,"r":"wny","f":["Mount View Assisted Living Inc."]},{"c":"Long Beach","la":40.59,"lo":-73.66,"r":"li","f":["Beach Terrace Care Center Inc.","Grandell Rehab and Nursing Center","Long Beach Nursing and Rehabilitation Center","Park Avenue Extended Care Facility"]},{"c":"Lynbrook","la":40.65,"lo":-73.67,"r":"li","f":["Lynbrook Restorative Therapy & Nursing"]},{"c":"Malone","la":44.85,"lo":-74.29,"r":"nc","f":["Alice Hyde Assisted Living Program"]},{"c":"Malta","la":42.97,"lo":-73.79,"r":"cap","f":["Home of the Good Shepherd at Highpointe"]},{"c":"Massena","la":44.93,"lo":-74.89,"r":"nc","f":["Massena Rehabilitation and Nursing Center","North Country Nursing & Rehabilitation Center"]},{"c":"Medford","la":40.82,"lo":-73.0,"r":"li","f":["Medford Multicare Center"]},{"c":"Medina","la":43.22,"lo":-78.39,"r":"wny","f":["Medina Memorial Hospital SNF","Orchard Rehabilitation & Nursing Center","The Willows"]},{"c":"Melville","la":40.79,"lo":-73.42,"r":"li","f":["Huntington Hills Center for Health & Rehab"]},{"c":"Middle Island","la":40.88,"lo":-72.94,"r":"li","f":["Quantum Rehab and Nursing","Surge Rehabilitation and Nursing"]},{"c":"Middle Village","la":40.72,"lo":-73.88,"r":"nyc","f":["Dry Harbor Nursing & Rehab Center"]},{"c":"Middletown","la":41.45,"lo":-74.42,"r":"hv","f":["Highland Rehabilitation and Nursing Center","Middletown Park Rehab & Health Care Center"]},{"c":"Minoa","la":43.08,"lo":-76.0,"r":"cny","f":["Onondaga Center for Rehabilitation and Nursing"]},{"c":"Mohegan Lake","la":41.32,"lo":-73.85,"r":"hv","f":["North Westchester Restorative Therapy & NC"]},{"c":"Monsey","la":41.11,"lo":-74.07,"r":"hv","f":["Northern Metropolitan RHCF Inc."]},{"c":"Montgomery","la":41.53,"lo":-74.24,"r":"hv","f":["Montgomery Nursing and Rehab Center"]},{"c":"Mount Vernon","la":40.91,"lo":-73.84,"r":"hv","f":["Westchester Center for Rehab & Nursing"]},{"c":"Nanuet","la":41.09,"lo":-74.01,"r":"hv","f":["Northern Manor Multicare Center"]},{"c":"Nesconset","la":40.85,"lo":-73.15,"r":"li","f":["The Hamlet Rehabilitation and Healthcare Center at Nesconset"]},{"c":"New City","la":41.15,"lo":-73.99,"r":"hv","f":["Friedwald Center for Rehab & Nursing","L'Dor Adult Home"]},{"c":"New Hartford","la":43.07,"lo":-75.29,"r":"cny","f":["Cedarbrook Village, Incorporated","Charles T Sitrin Health Care Center"]},{"c":"New Hyde Park","la":40.73,"lo":-73.69,"r":"li","f":["Parker Jewish Institute for HC & Rehab."]},{"c":"New Paltz","la":41.75,"lo":-74.09,"r":"hv","f":["New Paltz Center for Rehabilitation and Nursing"]},{"c":"New Rochelle","la":40.91,"lo":-73.78,"r":"li","f":["Bayberry Care Center","Glen Island Center for Nursing and Rehab","Sutton Park Center for Nursing & Rehab","Willow Gardens","Willow Towers Assisted Living"]},{"c":"New York","la":40.78,"lo":-73.97,"r":"nyc","f":["Amsterdam Nursing Home","Harlem Center for Nursing and Rehabilitation","New East Side Nursing Home","Northern Manhattan Rehab & Nursing Center","The 80th Street Residence","The Riverside Premier Rehabilitation & Healing Center","Upper East Side Rehabilitation and Nursing Center","Vista on 5th","West Village Rehabilitation and Nursing Center"]},{"c":"Newark","la":43.05,"lo":-77.1,"r":"fl","f":["Newark Manor Nursing & Rehabilitation"]},{"c":"Niagara Falls","la":43.09,"lo":-79.06,"r":"wny","f":["Niagara Rehab & Nursing Center"]},{"c":"Niskayuna","la":42.8,"lo":-73.87,"r":"cap","f":["Pathways Nursing & Rehabilitation Center"]},{"c":"North Bellmore","la":40.69,"lo":-73.54,"r":"li","f":["Belair Nursing and Rehabilitation Center"]},{"c":"North Tonawanda","la":43.04,"lo":-78.86,"r":"wny","f":["Northgate Health Care Facility"]},{"c":"Norwich","la":42.53,"lo":-75.52,"r":"cny","f":["Norwich Rehab & Nursing Ctr","Valley View Manor Nursing Home"]},{"c":"Oakdale","la":40.74,"lo":-73.14,"r":"li","f":["Affinity Skilled Living & Rehab. Center"]},{"c":"Oceanside","la":40.64,"lo":-73.64,"r":"li","f":["Oceanside Care Center"]},{"c":"Oneida","la":43.09,"lo":-75.65,"r":"cny","f":["Oneida Health Rehabilitation and Extended Care"]},{"c":"Ossining","la":41.16,"lo":-73.86,"r":"hv","f":["Cedar Manor Nursing & Rehab. Center","Sunshine Children's Home and Rehab Center"]},{"c":"Oswego","la":43.46,"lo":-76.51,"r":"cny","f":["Pontiac Care & Rehab. Center","The Gardens by Morningstar"]},{"c":"Owego","la":42.1,"lo":-76.26,"r":"st","f":["River View Rehabilitation and Nursing Care Center"]},{"c":"Palatine Bridge","la":42.91,"lo":-74.57,"r":"mv","f":["Palatine Nursing Home"]},{"c":"Patchogue","la":40.77,"lo":-73.02,"r":"li","f":["McPeaks Adult Home","Swan Lake Nursing & Rehabilitation"]},{"c":"Peekskill","la":41.29,"lo":-73.92,"r":"hv","f":["The Emerald Peek Rehabilitation and Nursing Center"]},{"c":"Penfield","la":43.13,"lo":-77.48,"r":"fl","f":["Penfield Nursing & Rehabilitation"]},{"c":"Penn Yan","la":42.66,"lo":-77.05,"r":"fl","f":["Clinton Crest Manor"]},{"c":"Philmont","la":42.25,"lo":-73.65,"r":"cap","f":["Pine Haven Nursing & Rehabilitation Center"]},{"c":"Plainview","la":40.78,"lo":-73.47,"r":"li","f":["Central Island Healthcare","Somerset Gardens","The Residences at Plainview by Chelsea Senior Living"]},{"c":"Plattsburgh","la":44.7,"lo":-73.45,"r":"nc","f":["Meadowbrook Healthcare","Pine Harbour Assisted Living","Plattsburgh Rehabilitation & Nursing Center"]},{"c":"Port Chester","la":41.0,"lo":-73.67,"r":"hv","f":["The Enclave at Rye Rehabilitation & Nursing Center"]},{"c":"Port Jefferson","la":40.95,"lo":-73.07,"r":"li","f":["Waters Edge Rehab & Nursing Center at Port Jefferson"]},{"c":"Port Jervis","la":41.38,"lo":-74.69,"r":"hv","f":["Carlucci Home"]},{"c":"Port Washington","la":40.83,"lo":-73.7,"r":"li","f":["Sands Point Center for Health & Rehab"]},{"c":"Poughkeepsie","la":41.7,"lo":-73.92,"r":"hv","f":["The Pines at Poughkeepsie Center for Nursing and Rehabilitation"]},{"c":"Purdys","la":41.33,"lo":-73.66,"r":"hv","f":["Salem Hills Rehab & Nursing Center","Waterview Hills Rehab & Nursing Center"]},{"c":"Queens Village","la":40.72,"lo":-73.74,"r":"nyc","f":["Queen Of Peace Residence","Windsor Park Rehab & Nursing Center"]},{"c":"Queensbury","la":43.34,"lo":-73.68,"r":"cap","f":["Warren Center for Rehabilitation and Healthcare"]},{"c":"Riverdale","la":40.9,"lo":-73.91,"r":"nyc","f":["RiverSpring Residences"]},{"c":"Riverhead","la":40.92,"lo":-72.66,"r":"li","f":["Acadia Center for Nursing & Rehabilitation"]},{"c":"Rochester","la":43.16,"lo":-77.61,"r":"fl","f":["Hamilton Manor Nursing Home","Latta Road Nursing Home East","Latta Road Nursing Home West","Rochester Center","The Brightonian Nursing & Rehabilitation","The Hurlbut Nursing & Rehabilitation","Woodside Manor Nursing & Rehabilitation"]},{"c":"Rockaway Beach","la":40.59,"lo":-73.81,"r":"nyc","f":["Surfside Manor Home for Adults"]},{"c":"Rockaway Park","la":40.58,"lo":-73.84,"r":"nyc","f":["Park Nursing Home"]},{"c":"Rockville Centre","la":40.66,"lo":-73.64,"r":"li","f":["Maple Pointe at Rockville Centre Assisted Living","Rockville Skilled Nursing and Rehab Center","The Grand Pavilion for Rehab and Nursing at Rockville Centre"]},{"c":"Rome","la":43.21,"lo":-75.46,"r":"cny","f":["Bethany Gardens Skilled Living Center","Betsy Ross Nursing & Rehab. Center","Rome Memorial Hospital Inc. RHCF"]},{"c":"Roscoe","la":41.93,"lo":-74.91,"r":"hv","f":["Roscoe Rehabilitation and Nursing Center"]},{"c":"Rye Brook","la":41.02,"lo":-73.68,"r":"hv","f":["King Street Rehab"]},{"c":"Salamanca","la":42.16,"lo":-78.72,"r":"wny","f":["Salamanca Rehabilitation & Nursing Center"]},{"c":"Saratoga Springs","la":43.08,"lo":-73.78,"r":"cap","f":["Home of the Good Shepherd at Saratoga","Home of the Good Shepherd Memory Care Residence"]},{"c":"Scarsdale","la":40.99,"lo":-73.78,"r":"li","f":["Sprain Brook Manor"]},{"c":"Schenectady","la":42.81,"lo":-73.94,"r":"cap","f":["Kingsway Arms Nursing Center Inc.","Kingsway Manor Assisted Living","Schenectady Center for Rehabilitation and Nursing"]},{"c":"Scotia","la":42.83,"lo":-73.96,"r":"cap","f":["Loving Home"]},{"c":"Smithtown","la":40.86,"lo":-73.2,"r":"li","f":["Smithtown Center for Rehab & Nursing Care","Whisper Woods"]},{"c":"Sodus","la":43.24,"lo":-77.06,"r":"fl","f":["Sodus Rehabilitation and Nursing Center"]},{"c":"Somers","la":41.33,"lo":-73.69,"r":"hv","f":["The Paramount at Somers Rehabilitation and Nursing Center"]},{"c":"South Glens Falls","la":43.3,"lo":-73.64,"r":"cap","f":["Home of the Good Shepherd at Moreau"]},{"c":"Southampton","la":40.88,"lo":-72.39,"r":"li","f":["The Hamptons Center for Nursing & Rehab"]},{"c":"Springville","la":42.51,"lo":-78.67,"r":"wny","f":["Fiddlers Green Manor Nursing Home"]},{"c":"St. James","la":40.88,"lo":-73.16,"r":"li","f":["St. James Rehabilitation & Healthcare Center"]},{"c":"St. Johnsville","la":43.0,"lo":-74.68,"r":"mv","f":["St. Johnsville Rehabilitation and Nursing Center, Inc."]},{"c":"Staatsburg","la":41.85,"lo":-73.93,"r":"hv","f":["Renaissance Rehab & NCC DBA Hyde Park NH"]},{"c":"Staten Island","la":40.58,"lo":-74.15,"r":"nyc","f":["Clove Lakes Health Care & Rehab Center Inc.","Eger Harbor House Inc.","Eger Health Care & Rehabilitation Center","Golden Gate Rehab & Health Care Center","Lakeside Manor Home for Adults","New Vanderbilt Rehab & Care Ctr","Richmond Center for Rehab & Specialty Care","Silver Lake Specialized Care Center","Verrazano Nursing and Post-Acute Center"]},{"c":"Suffern","la":41.11,"lo":-74.15,"r":"hv","f":["The Willows at Ramapo Rehabilitation and Nursing Center"]},{"c":"Syracuse","la":43.05,"lo":-76.15,"r":"cny","f":["Bishop Rehabilitation & Nursing Ctr"]},{"c":"Tarrytown","la":41.08,"lo":-73.86,"r":"hv","f":["Tarrytown Hall Care Center"]},{"c":"Troy","la":42.73,"lo":-73.69,"r":"cap","f":["The Eliot at Troy ALP","The Pines at Heartwood","Troy Center for Rehabilitation and Nursing","Troy Victorian Rehabilitation and Nursing Care Center"]},{"c":"Uniondale","la":40.7,"lo":-73.59,"r":"li","f":["A. Holly Patterson Extended Care Facility"]},{"c":"Utica","la":43.1,"lo":-75.23,"r":"cny","f":["Oneida Center for Rehabilitation and Nursing","The Pines at Utica Center for Nursing and Rehabilitation","Utica Rehabilitation and Nursing Center"]},{"c":"Valhalla","la":41.07,"lo":-73.78,"r":"hv","f":["Blythedale Children's Hospital - The Steven and Alexandra Cohen Pediatric Long Term Care Pavilion","The Grove at Valhalla Rehab & Nursing Center"]},{"c":"Valley Cottage","la":41.12,"lo":-73.95,"r":"hv","f":["Nyack Ridge Rehabilitation & Nursing Center"]},{"c":"Warsaw","la":42.74,"lo":-78.13,"r":"wny","f":["East Side Nursing and Rehab Center"]},{"c":"Waterford","la":42.79,"lo":-73.68,"r":"cap","f":["Ahana House"]},{"c":"Waterloo","la":42.9,"lo":-76.86,"r":"fl","f":["Seneca Nursing and Rehab Center"]},{"c":"Webster","la":43.21,"lo":-77.43,"r":"fl","f":["The Maplewood Nursing & Rehabilitation"]},{"c":"Wellsville","la":42.12,"lo":-77.95,"r":"wny","f":["Highland Park Rehab & Nursing Ctr","Wellsville Manor Care Center"]},{"c":"West Babylon","la":40.72,"lo":-73.35,"r":"li","f":["Berkshire Nursing & Rehab Center","East Neck Nursing & Rehab Center"]},{"c":"Westhampton","la":40.82,"lo":-72.67,"r":"li","f":["Westhampton Care Center"]},{"c":"White Plains","la":41.03,"lo":-73.76,"r":"hv","f":["EPIC Rehabilitation and Nursing at White Plains","Martine Center for Rehabilitation and Nursing"]},{"c":"Williamsville","la":42.96,"lo":-78.74,"r":"wny","f":["Harris Hill Nursing Facility","Williamsville Suburban Care Center"]},{"c":"Wilton","la":43.15,"lo":-73.73,"r":"cap","f":["Home of the Good Shepherd at Wilton"]},{"c":"Woodbury","la":40.82,"lo":-73.47,"r":"li","f":["Excel at Woodbury for Rehabilitation and Nursing","Orchard Estate of Woodbury"]},{"c":"Woodside","la":40.75,"lo":-73.91,"r":"nyc","f":["Queens Boulevard Extended Care Facility"]},{"c":"Yonkers","la":40.93,"lo":-73.9,"r":"hv","f":["Adira at Riverside Rehab & Nsg","Ciel on the Hudson","Hudson Hill Center for Rehab and Nursing","Sans Souci Rehab & Nursing Center"]}];
+const X=lo=>(lo+79.9)*73.7,Y=la=>(45.05-la)*100;
+const main=[[42.0,-79.76],[42.27,-79.76],[42.5,-79.3],[42.88,-78.92],[43.08,-79.06],[43.26,-79.06],[43.37,-78.5],[43.37,-77.95],[43.27,-77.6],[43.28,-77.0],[43.47,-76.5],[43.68,-76.2],[43.95,-76.3],[44.1,-76.35],[44.5,-75.8],[44.99,-74.75],[45.01,-73.34],[44.5,-73.35],[43.6,-73.4],[43.57,-73.25],[42.75,-73.27],[42.05,-73.5],[41.1,-73.55],[41.0,-73.66],[40.88,-73.78],[40.8,-73.93],[40.7,-74.02],[40.5,-74.25],[40.64,-74.2],[40.99,-73.9],[41.36,-74.69],[42.0,-75.36]];
+const li=[[40.8,-73.77],[40.92,-73.3],[40.96,-72.9],[41.1,-72.4],[41.07,-71.86],[40.98,-72.1],[40.84,-72.5],[40.7,-73.1],[40.6,-73.6],[40.57,-74.0],[40.65,-74.05],[40.7,-73.97]];
+const pth=a=>'M'+a.map(p=>X(p[1]).toFixed(1)+' '+Y(p[0]).toFixed(1)).join('L')+'Z';
+const svg=document.getElementById('nymap'),NS='http://www.w3.org/2000/svg';
+const g=document.createElementNS(NS,'path');g.setAttribute('class','nyland');g.setAttribute('d',pth(main)+pth(li));svg.appendChild(g);
+const lbl=document.createElementNS(NS,'text');lbl.setAttribute('class','mlbl');svg.appendChild(lbl);
+const reg=document.getElementById('region'),q=document.getElementById('q'),list=document.getElementById('mlist'),cnt=document.getElementById('mcount'),co=document.getElementById('mcoords');
+let sel=null,vb=[0,0,600,465],anim=null;
+D.forEach(d=>{d.x=X(d.lo);d.y=Y(d.la);const c=document.createElementNS(NS,'circle');c.setAttribute('class','mdot');c.setAttribute('cx',d.x);c.setAttribute('cy',d.y);d.r0=2.6+Math.sqrt(d.f.length)*1.5;c.setAttribute('tabindex','0');c.setAttribute('aria-label',d.c+', '+d.f.length+' centers');
+  c.addEventListener('click',()=>pick(d,true));c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(d,true);}});
+  c.addEventListener('mouseenter',()=>{co.textContent=d.c+' · '+d.f.length+(d.f.length>1?' centers':' center');});
+  svg.appendChild(c);d.el=c;});
+svg.appendChild(lbl);
+const inReg=d=>{const r=reg.value;return r==='all'||(r==='up'?!(d.r==='nyc'||d.r==='li'):d.r===r);};
+const match=d=>{const s=q.value.trim().toLowerCase();return !s||d.c.toLowerCase().includes(s)||d.f.some(f=>f.toLowerCase().includes(s));};
+function setVB(t){const from=vb.slice(),st=performance.now(),rm=matchMedia('(prefers-reduced-motion: reduce)').matches;cancelAnimationFrame(anim);
+  const step=n=>{const k=rm?1:Math.min(1,(n-st)/600),e=1-Math.pow(1-k,3);vb=from.map((v,i)=>v+(t[i]-v)*e);svg.setAttribute('viewBox',vb.join(' '));scaleDots();if(k<1)anim=requestAnimationFrame(step);};anim=requestAnimationFrame(step);}
+function scaleDots(){const s=vb[2]/600;D.forEach(d=>d.el.setAttribute('r',(d.r0*Math.max(s,.18)).toFixed(2)));lbl.setAttribute('font-size',(12*Math.max(s,.18)).toFixed(2));lbl.style.strokeWidth=(3*Math.max(s,.18))+'px';}
+function fit(ds){if(!ds.length)return;let a=Math.min(...ds.map(d=>d.x)),b=Math.min(...ds.map(d=>d.y)),c=Math.max(...ds.map(d=>d.x)),e=Math.max(...ds.map(d=>d.y));
+  let w=Math.max(c-a,40)+40,hh=Math.max(e-b,30)+40;const ar=600/465;if(w/hh>ar)hh=w/ar;else w=hh*ar;setVB([(a+c)/2-w/2,(b+e)/2-hh/2,w,hh]);}
+function render(refit){const vis=D.filter(d=>inReg(d)&&match(d));D.forEach(d=>d.el.classList.toggle('off',!vis.includes(d)));
+  const n=vis.reduce((s,d)=>s+d.f.length,0);cnt.textContent=n+' centers in '+vis.length+' towns';
+  list.innerHTML='';vis.slice().sort((a,b)=>a.c.localeCompare(b.c)).forEach(d=>{const li=document.createElement('li');if(d===sel)li.className='sel';
+    const b=document.createElement('button');b.type='button';b.innerHTML='<b></b><span></span>';b.firstChild.textContent=d.c;b.lastChild.textContent=d.f.length;b.setAttribute('aria-expanded',d===sel);
+    b.addEventListener('click',()=>pick(d===sel?null:d,false));const ul=document.createElement('ul');d.f.forEach(f=>{const x=document.createElement('li');x.textContent=f;ul.appendChild(x);});
+    li.append(b,ul);d.li=li;list.appendChild(li);});
+  if(refit)fit(vis.length?vis:D);}
+const pop=document.getElementById('mpop'),pt=document.getElementById('mpt'),pl=document.getElementById('mpl');
+document.getElementById('mx').addEventListener('click',()=>{pop.hidden=true;});
+function showPop(d){if(!d){pop.hidden=true;return;}pt.textContent=d.c+', NY';pl.innerHTML='';
+  d.f.forEach(f=>{const li=document.createElement('li'),s=document.createElement('span'),sm=document.createElement('small'),a=document.createElement('a');s.textContent=f;sm.textContent=d.c+', New York';a.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(f+', '+d.c+', NY');a.target='_blank';a.rel='noopener';a.textContent='Look up address and directions ↗';li.append(s,sm,a);pl.appendChild(li);});
+  pop.hidden=false;pop.style.animation='none';pop.offsetWidth;pop.style.animation='';}
+function pick(d,fromMap){sel=d;showPop(d);D.forEach(x=>x.el.classList.toggle('sel',x===d));
+  if(d){lbl.textContent=d.c;lbl.setAttribute('x',d.x+6);lbl.setAttribute('y',d.y-6);co.textContent=d.c+' · '+d.f.length+(d.f.length>1?' centers':' center');}else lbl.textContent='';
+  if(d&&!inReg(d)){reg.value='all';}
+  render(false);if(d&&d.li&&fromMap){list.scrollTop=d.li.offsetTop-list.offsetTop;}}
+reg.addEventListener('change',()=>{sel=null;lbl.textContent='';render(true);});
+q.addEventListener('input',()=>render(true));
+document.getElementById('zin').addEventListener('click',()=>{const w=vb[2]*.6,hh=vb[3]*.6;setVB([vb[0]+(vb[2]-w)/2,vb[1]+(vb[3]-hh)/2,w,hh]);});
+document.getElementById('zout').addEventListener('click',()=>{const w=Math.min(vb[2]/.6,700),hh=w*465/600;setVB([vb[0]+(vb[2]-w)/2,vb[1]+(vb[3]-hh)/2,w,hh]);});
+scaleDots();render(true);
+})();
+
+// 3D scans
+(function(){
+const st=[...document.querySelectorAll('[data-stl]')];if(!st.length)return;
+const fail=s=>{const p=s.querySelector('.ph .eyebrow');if(p)p.textContent='3D scan unavailable';};
+if(!window.THREE||!THREE.OrbitControls){st.forEach(fail);return;}
+const cache={};const load=u=>cache[u]||(cache[u]=fetch(u).then(r=>{if(!r.ok)throw 0;return r.text();}).then(t=>{const i=t.indexOf('\n'),m=JSON.parse(t.slice(0,i)),bin=atob(t.slice(i+1)),u=new Uint8Array(bin.length);for(let k=0;k<bin.length;k++)u[k]=bin.charCodeAt(k);const q=new Int16Array(u.buffer),f=new Float32Array(q.length),sc=m.s/32767;for(let k=0;k<q.length;k++)f[k]=q[k]*sc;const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(f,3));g.computeVertexNormals();g.computeBoundingSphere();return g;}));
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function texCanvas(kind){const N=512,c=document.createElement('canvas');c.width=c.height=N;const x=c.getContext('2d');
+  if(kind==='metal'){x.fillStyle='#bdbdbd';x.fillRect(0,0,N,N);for(let i=0;i<1400;i++){const r=Math.random()*N*.72,a=Math.random()*6.283,l=.15+Math.random()*.5,v=150+Math.random()*90|0;x.strokeStyle=`rgba(${v},${v},${v},${.25+Math.random()*.3})`;x.lineWidth=.6+Math.random();x.beginPath();x.arc(N/2,N/2,r,a,a+l);x.stroke();}
+    for(let i=0;i<900;i++){const v=Math.random()<.5?90:230;x.fillStyle=`rgba(${v},${v},${v},.25)`;x.fillRect(Math.random()*N,Math.random()*N,1.4,1.4);}}
+  else{x.fillStyle='#e6e6e6';x.fillRect(0,0,N,N);const d=x.getImageData(0,0,N,N);for(let i=0;i<d.data.length;i+=4){const v=222+(Math.random()*34-17);d.data[i]=d.data[i+1]=d.data[i+2]=v;}x.putImageData(d,0,0);
+    x.globalAlpha=.08;for(let y=0;y<N;y+=6){x.fillStyle=y%12?'#fff':'#999';x.fillRect(0,y,N,2);}x.globalAlpha=1;}
+  const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=4;return t;}
+const texCache={};const getTex=k=>texCache[k]||(texCache[k]=texCanvas(k));
+function addUV(g,radial){if(g.getAttribute('uv'))return;const P=g.getAttribute('position').array,n=P.length/3,uv=new Float32Array(n*2);g.computeBoundingBox();const bb=g.boundingBox,R=Math.max(bb.max.x-bb.min.x,bb.max.y-bb.min.y)/2,S=1/(2*R);
+  for(let t=0;t<n/3;t++){const o=t*9,ax=P[o+3]-P[o],ay=P[o+4]-P[o+1],az=P[o+5]-P[o+2],bx=P[o+6]-P[o],by=P[o+7]-P[o+1],bz=P[o+8]-P[o+2];const nx=Math.abs(ay*bz-az*by),ny=Math.abs(az*bx-ax*bz),nz=Math.abs(ax*by-ay*bx);
+    for(let v=0;v<3;v++){const i=o+v*3,X=P[i],Y=P[i+1],Z=P[i+2];let u,w;if(nz>=nx&&nz>=ny){u=X*S+.5;w=Y*S+.5;}else if(nx>=ny){u=Y*S*(radial?1:3);w=Z*S*(radial?1:3);}else{u=X*S*(radial?1:3);w=Z*S*(radial?1:3);}uv[(t*3+v)*2]=u;uv[(t*3+v)*2+1]=w;}}
+  g.setAttribute('uv',new THREE.BufferAttribute(uv,2));}
+function mount(s,g){let R;try{R=new THREE.WebGLRenderer({antialias:true,alpha:true});}catch(e){fail(s);return;}
+  R.setPixelRatio(Math.min(devicePixelRatio||1,2));R.domElement.className='three';s.appendChild(R.domElement);
+  const hint=document.createElement('span');hint.className='hint3d';hint.textContent='Drag to rotate';s.appendChild(hint);
+  const sc=new THREE.Scene(),r=g.boundingSphere.radius,cam=new THREE.PerspectiveCamera(35,1,r/100,r*50);
+  cam.position.set(r*1.2,r*1.0,r*2.6);
+  sc.add(new THREE.HemisphereLight(0xffffff,0x40585a,1.0));const dl=new THREE.DirectionalLight(0xffffff,.9);dl.position.set(r*2,r*3,r*2);sc.add(dl);
+  const dl2=new THREE.DirectionalLight(0xffd2b0,.35);dl2.position.set(-r*2,-r,-r);sc.add(dl2);
+  let mat;const tok=!!s.dataset.color;
+  if(tok){if(!g.getAttribute('color')){const P=g.getAttribute('position').array,nt=P.length/9,lv={},tri=[];let upA=0;
+      for(let t=0;t<nt;t++){const o=t*9,ax=P[o+3]-P[o],ay=P[o+4]-P[o+1],az=P[o+5]-P[o+2],bx=P[o+6]-P[o],by=P[o+7]-P[o+1],bz=P[o+8]-P[o+2];
+        const cx=ay*bz-az*by,cy=az*bx-ax*bz,cz=ax*by-ay*bx,A=Math.hypot(cx,cy,cz)||1e-9,nz=cz/A,z=(P[o+2]+P[o+5]+P[o+8])/3;tri.push([nz,z]);
+        if(nz>.9){const k=Math.round(z*10);lv[k]=(lv[k]||0)+A;upA+=A;}}
+      const zb=Math.min(...Object.keys(lv).filter(k=>lv[k]>upA*.05).map(Number))/10;
+      const base=new THREE.Color(parseInt(s.dataset.color,16)),raised=base.clone().lerp(new THREE.Color(0xfff3dc),.6),field=base.clone().multiplyScalar(.32),wall=base.clone().multiplyScalar(.6),back=base.clone().multiplyScalar(.3),arr=new Float32Array(P.length);
+      tri.forEach(([nz,z],t)=>{const c=Math.abs(nz)<.6?wall:nz<-.6?back:(z>zb+.08?raised:field);for(let v=0;v<3;v++)arr.set([c.r,c.g,c.b],t*9+v*3);});
+      g.setAttribute('color',new THREE.BufferAttribute(arr,3));}
+    addUV(g,true);const mt=getTex('metal');mat=new THREE.MeshStandardMaterial({vertexColors:true,map:mt,bumpMap:mt,bumpScale:.035,roughnessMap:mt,roughness:.75,metalness:.25});cam.position.set(0,r*.12,r*2.15);}
+  else{addUV(g,false);const pt=getTex('plastic');mat=new THREE.MeshStandardMaterial({color:0xf6f3ee,map:pt,bumpMap:pt,bumpScale:.02,roughness:.62,metalness:0});}
+  const m=new THREE.Mesh(g,mat);if(s.dataset.rot==='x')m.rotation.x=-Math.PI/2;sc.add(m);
+  const ctl=new THREE.OrbitControls(cam,R.domElement);ctl.enableDamping=true;ctl.enablePan=false;ctl.enableZoom=false;ctl.autoRotate=!rm&&!tok;ctl.autoRotateSpeed=1.6;
+  let vis=true;new IntersectionObserver(e=>{vis=e[0].isIntersecting;}).observe(s);
+  const zb=document.createElement('div');zb.className='z3d';zb.innerHTML='<button type="button" aria-label="Zoom in">+</button><button type="button" aria-label="Zoom out">−</button>';s.appendChild(zb);
+  const d0=cam.position.length(),zoom=f=>{const d=Math.min(d0*2,Math.max(d0*.35,cam.position.length()*f));cam.position.setLength(d);ctl.update();};
+  zb.children[0].addEventListener('click',()=>zoom(.8));zb.children[1].addEventListener('click',()=>zoom(1.25));
+  R.domElement.addEventListener('wheel',e=>{if(!e.ctrlKey&&!e.metaKey)return;e.preventDefault();zoom(e.deltaY<0?.9:1.1);},{passive:false});
+  const size=()=>{const w=s.clientWidth,h=s.clientHeight;if(!w||!h)return;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();};
+  new ResizeObserver(size).observe(s);size();s.classList.add('loaded');
+  (function tick(){requestAnimationFrame(tick);if(!vis||s.offsetParent===null)return;if(tok&&!rm)m.rotation.y=.28*Math.sin(performance.now()/1900);ctl.update();R.render(sc,cam);})();}
+st.forEach(s=>{const io=new IntersectionObserver(e=>{if(e[0].isIntersecting){io.disconnect();load(s.dataset.stl).then(g=>mount(s,g)).catch(()=>fail(s));}});io.observe(s);});
+})();
+
+
+// Support circle
+(function(){const tips=[['Community','Neighbors, faith groups, employers, and local recovery centers. In smaller Upstate towns, these ties can matter a lot.'],['Care team','Doctors, counselors, and treatment programs provide medical care and therapy.'],['Peers','Support groups and peer recovery coaches who have been there themselves.'],['',''],['Your loved one','At the center. Recovery is their journey, and many people can help along the way, including you.']];
+const cap=document.getElementById('supcap'),rings=[...document.querySelectorAll('.ring')];
+rings.forEach(r=>{const go=()=>{rings.forEach(x=>x.classList.toggle('on',x===r));const t=tips[+r.dataset.i];cap.innerHTML=`<b>${t[0]}</b><p>${t[1]}</p>`;};r.addEventListener('click',go);r.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}});});})();
+
+// Matching game
+(function(){
+const items=[['Alcohol','dep'],['Nicotine','stim'],['Cannabis','can'],['Fentanyl','opi'],['Prescription opioids','opi'],['Heroin','opi'],['Methamphetamine','stim'],['Cocaine','stim'],['Benzodiazepines','dep'],['Xylazine','dep']];
+const names={dep:'a depressant',stim:'a stimulant',opi:'an opioid',can:'a cannabinoid'};
+const pool=document.getElementById('gpool'),bins=[...document.querySelectorAll('.gbin')],msg=document.getElementById('gmsg'),score=document.getElementById('gscore');
+let sel=null,n=0,justDragged=false;
+const say=(t,c)=>{msg.textContent=t;msg.className='gmsg '+(c||'');};
+function setup(){n=0;sel=null;score.textContent='0 / 10';say('');bins.forEach(b=>b.querySelector('.gdrop').innerHTML='');pool.innerHTML='';
+  const a=items.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
+  a.forEach(([t,c])=>{const b=document.createElement('div');b.className='gchip';b.tabIndex=0;b.setAttribute('role','button');b.draggable=true;b.id='g'+Math.random().toString(36).slice(2);b.textContent=t;b.dataset.c=c;wire(b);pool.appendChild(b);});}
+const binAt=(x,y)=>bins.find(b=>{const r=b.getBoundingClientRect();return x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom;});
+function drop(ch,bin){ch.style.transform='';ch.classList.remove('sel','dragging');sel=null;
+  if(bin.dataset.c===ch.dataset.c){ch.classList.add('ok');ch.disabled=true;ch.draggable=false;ch.tabIndex=-1;bin.querySelector('.gdrop').appendChild(ch);n++;score.textContent=n+' / 10';
+    say(n===10?'All 10 matched. Nice work!':`Correct! ${ch.textContent} is ${names[ch.dataset.c]}.`,'good');}
+  else{ch.classList.remove('no');void ch.offsetWidth;ch.classList.add('no');say(`Not quite. ${ch.textContent} isn't ${names[bin.dataset.c]}. Try again.`,'bad');}}
+function wire(ch){let sx,sy,drag=false,id=null;
+  ch.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();ch.click();}});
+  ch.addEventListener('dragstart',e=>{if(ch.disabled){e.preventDefault();return;}e.dataTransfer.setData('text/plain',ch.id);e.dataTransfer.effectAllowed='move';setTimeout(()=>ch.classList.add('lift'),0);});
+  ch.addEventListener('dragend',()=>{ch.classList.remove('lift');bins.forEach(x=>x.classList.remove('hot'));});
+  ch.addEventListener('pointerdown',e=>{if(ch.disabled||e.pointerType==='mouse')return;id=e.pointerId;sx=e.clientX;sy=e.clientY;drag=false;ch.setPointerCapture(id);});
+  ch.addEventListener('pointermove',e=>{if(id!==e.pointerId)return;const dx=e.clientX-sx,dy=e.clientY-sy;if(!drag&&Math.hypot(dx,dy)>6){drag=true;ch.classList.add('dragging');}
+    if(drag){ch.style.transform=`translate(${dx}px,${dy}px)`;const b=binAt(e.clientX,e.clientY);bins.forEach(x=>x.classList.toggle('hot',x===b));}});
+  const end=e=>{if(id!==e.pointerId)return;id=null;bins.forEach(x=>x.classList.remove('hot'));if(!drag)return;justDragged=true;setTimeout(()=>justDragged=false,0);
+    const b=e.type==='pointerup'?binAt(e.clientX,e.clientY):null;if(b)drop(ch,b);else{ch.classList.remove('dragging');ch.style.transform='';}};
+  ch.addEventListener('pointerup',end);ch.addEventListener('pointercancel',end);
+  ch.addEventListener('click',()=>{if(justDragged||ch.disabled)return;if(sel===ch){ch.classList.remove('sel');sel=null;return;}pool.querySelectorAll('.gchip').forEach(x=>x.classList.remove('sel'));ch.classList.add('sel');sel=ch;say(`Now tap the type for ${ch.textContent}.`);});}
+bins.forEach(b=>{b.addEventListener('dragover',e=>{e.preventDefault();e.dataTransfer.dropEffect='move';b.classList.add('hot');});b.addEventListener('dragleave',e=>{if(!b.contains(e.relatedTarget))b.classList.remove('hot');});b.addEventListener('drop',e=>{e.preventDefault();b.classList.remove('hot');const ch=document.getElementById(e.dataTransfer.getData('text/plain'));if(ch&&!ch.disabled)drop(ch,b);});
+  const go=()=>{if(sel)drop(sel,b);};b.addEventListener('click',e=>{if(e.target.closest('.gchip'))return;go();});b.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}});});
+document.getElementById('gshuf').addEventListener('click',setup);
+setup();})();
+
+// Overdose practice steps
+const sl=[];
+function prog(){const n=sl.filter(l=>l.classList.contains('done')).length;document.getElementById('progbar').style.width=(n/sl.length*100)+'%';document.getElementById('progtxt').textContent=n===sl.length?'All 5 practiced':`${n} of ${sl.length}`;}
+sl.forEach(l=>{l.tabIndex=0;l.setAttribute('role','button');const f=()=>{l.classList.toggle('done');prog();};l.addEventListener('click',f);l.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f();}});});
+})();
+</script>
+
+</body>
+</html>
